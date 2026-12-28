@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김경수 | Unreal Engine 5 · C++ 게임 클라이언트 포트폴리오</title>
+  <meta name="description" content="수치 실측 프로파일링과 상태 흐름 아키텍처로 전투·카메라·멀티플레이 문제를 해결하는 Unreal Engine 5 / C++ 게임 클라이언트 개발자 김경수의 포트폴리오입니다.">
+  <link rel="canonical" href="https://gyeongsookim.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="김경수 | Unreal Engine 5 · C++ 게임 클라이언트 포트폴리오">
+  <meta property="og:description" content="Project Knight 컷신 36.7→59.5 FPS 최적화, 3단계 보스 락온·5컷 처형 카메라, Steam OSS 비동기 세션 FSM, SRP 물리 리플리케이션">
+  <meta property="og:url" content="https://gyeongsookim.github.io/">
+  <meta property="og:image" content="https://gyeongsookim.github.io/assets/project-knight-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a href="#overview" class="skip-link visually-hidden">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#overview" class="brand">
+        <span>김경수</span>
+        <span class="brand-role">Unreal Engine · C++ Client</span>
+      </a>
+      <nav class="primary-nav" aria-label="포트폴리오 섹션 탐색">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#overview">요약</a></li>
+          <li><a class="nav-link" href="#project-knight">Project Knight</a></li>
+          <li><a class="nav-link" href="#the-operate">The Operate</a></li>
+          <li><a class="nav-link" href="#parcel-knight">Parcel Knight</a></li>
+          <li><a class="nav-link" href="#additional">추가 경험</a></li>
+          <li><a class="nav-link" href="#summary">마무리</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================ -->
+    <!-- 00. OVERVIEW (표지 없이 즉시 핵심 역량과 아키텍처 맵 제시)            -->
+    <!-- ================================================================ -->
+    <section id="overview" class="section section-hero" tabindex="-1">
+      <div class="container">
+        <p class="eyebrow">Game Client Programmer Portfolio</p>
+        <h1>수치 실측과 상태 흐름으로 문제를 끝까지 해결하는<br>Unreal Engine C++ 클라이언트 개발자 김경수</h1>
+        <p class="lead">
+          성능 저하와 전투·카메라·네트워크 오류를 추측으로 덮지 않고,
+          <strong>프로파일링 계측 → 원인 검증 → 대안 테스트 → 수치·자동화 회귀 검증</strong> 절차로 구조적 해결책을 구축합니다.
+        </p>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://github.com/gyeongsookim" target="_blank" rel="noopener noreferrer">GitHub 프로필</a>
+          <a class="btn" href="https://zinsoo11.tistory.com/" target="_blank" rel="noopener noreferrer">기술 블로그 (Tistory)</a>
+          <a class="btn" href="https://youtu.be/nopJlFe8O6g" target="_blank" rel="noopener noreferrer">Project Knight 시연</a>
+          <a class="btn" href="mailto:daesin1021@kakao.com">daesin1021@kakao.com</a>
+        </div>
+
+        <ul class="tag-list" role="list" aria-label="핵심 기술 스택">
+          <li class="tag">Unreal Engine 5 (5.5 / 5.8)</li>
+          <li class="tag">C++</li>
+          <li class="tag">Gameplay Ability System (GAS)</li>
+          <li class="tag">Slate / UMG</li>
+          <li class="tag">AnimGraph Custom Node</li>
+          <li class="tag">Replication / RPC / Server Authority</li>
+          <li class="tag">Online Subsystem Steam</li>
+          <li class="tag">csvprofile · GPU CSV Stats</li>
+          <li class="tag">Automation Test</li>
+          <li class="tag">Editor Python</li>
+        </ul>
+
+        <!-- 4대 핵심 성과 요약 카드 (클릭 시 해당 섹션 이동) -->
+        <div class="grid-4 sub-block">
+          <a class="kpi-card" href="#pk-ts-fps">
+            <span class="kpi-metric">36.7 → 59.5 FPS</span>
+            <span class="kpi-label">실측 기반 렌더링·CPU 최적화</span>
+            <span class="kpi-sub">Project Knight 처치 컷신 44개 GPU 패스 계측, 19ms 초과 스파이크 94% 감소</span>
+          </a>
+          <a class="kpi-card" href="#pk-features">
+            <span class="kpi-metric">가림 0% · 5종 PASS</span>
+            <span class="kpi-label">거대 보스 락온·5컷 처형 카메라</span>
+            <span class="kpi-sub">3단계 지형/실루엣 가림 계층화, 검은 화면 0건, 자동화 회귀 테스트 5종 통과</span>
+          </a>
+          <a class="kpi-card" href="#to-ts-session">
+            <span class="kpi-metric">충돌 0건 · 4종 → 0종</span>
+            <span class="kpi-label">Steam 비동기 세션 FSM·동기화</span>
+            <span class="kpi-sub">The Operate 세션 파기 콜백 상태 머신 및 서버 권한 제출자 판정 보강</span>
+          </a>
+          <a class="kpi-card" href="#parcel-ts">
+            <span class="kpi-metric">중복 0건 · 3~4회 → 1회</span>
+            <span class="kpi-label">SRP 컴포넌트 분리·서버 단일화</span>
+            <span class="kpi-sub">Parcel Knight 운반 행동/상태 분리, OnRep 물리 동기화, 3D UI 벽 가림 처리</span>
+          </a>
+        </div>
+
+        <!-- Diagram 0: 전체 포트폴리오 역량·프로젝트 구조도 -->
+        <figure class="diagram-figure">
+          <svg role="img" viewBox="0 0 1040 310" aria-labelledby="diag-overview-title">
+            <title id="diag-overview-title">김경수 포트폴리오 전체 역량 및 프로젝트 아키텍처 구성도</title>
+            <defs>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+              </marker>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+
+            <!-- Top Hub -->
+            <rect x="270" y="14" width="500" height="58" rx="8" fill="#0f172a"/>
+            <text x="520" y="40" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">Unreal Engine 5 · C++ Client Engineering Core</text>
+            <text x="520" y="60" text-anchor="middle" fill="#cbd5e1" font-size="13">문제 발견 → 실측 원인 검증 → 대안 테스트 → 수치·자동화 회귀 고정</text>
+
+            <!-- Connector lines -->
+            <path d="M 350 72 L 130 112" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow-slate)"/>
+            <path d="M 470 72 L 390 112" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow-slate)"/>
+            <path d="M 570 72 L 650 112" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow-slate)"/>
+            <path d="M 690 72 L 910 112" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow-slate)"/>
+
+            <!-- Pillar 1 -->
+            <rect x="16" y="118" width="232" height="176" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="16" y="118" width="232" height="36" rx="8" fill="#1e3a8a"/>
+            <text x="132" y="141" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">01. Project Knight (UE 5.8)</text>
+            <text x="32" y="178" fill="#0f172a" font-size="13.5" font-weight="700">전투·카메라·애님·최적화</text>
+            <text x="32" y="202" fill="#334155" font-size="13">• GAS 전투·예측 슬로</text>
+            <text x="32" y="224" fill="#334155" font-size="13">• 3단계 가림·5컷 처형 카메라</text>
+            <text x="32" y="246" fill="#334155" font-size="13">• 커스텀 애님 노드(657개)</text>
+            <text x="32" y="274" fill="#047857" font-size="13.5" font-weight="700">최저 36.7 → 59.5 FPS</text>
+
+            <!-- Pillar 2 -->
+            <rect x="274" y="118" width="232" height="176" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="274" y="118" width="232" height="36" rx="8" fill="#1e3a8a"/>
+            <text x="390" y="141" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">02. The Operate (UE 5.8)</text>
+            <text x="290" y="178" fill="#0f172a" font-size="13.5" font-weight="700">멀티플레이·Steam 세션</text>
+            <text x="290" y="202" fill="#334155" font-size="13">• PendingSessionAction FSM</text>
+            <text x="290" y="224" fill="#334155" font-size="13">• OnRep / Multicast 역할 분리</text>
+            <text x="290" y="246" fill="#334155" font-size="13">• 서버 권한 제출자 재확정</text>
+            <text x="290" y="274" fill="#047857" font-size="13.5" font-weight="700">충돌 0건 · 미동기화 0종</text>
+
+            <!-- Pillar 3 -->
+            <rect x="532" y="118" width="232" height="176" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="532" y="118" width="232" height="36" rx="8" fill="#1e3a8a"/>
+            <text x="648" y="141" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">03. Parcel Knight (UE 5.5)</text>
+            <text x="548" y="178" fill="#0f172a" font-size="13.5" font-weight="700">SRP 설계·물리 리플리케이션</text>
+            <text x="548" y="202" fill="#334155" font-size="13">• 운반 행동/상태 컴포넌트 분리</text>
+            <text x="548" y="224" fill="#334155" font-size="13">• 서버 GameMode 단일 판정</text>
+            <text x="548" y="246" fill="#334155" font-size="13">• 3D UI 벽 가림·스킨 8종</text>
+            <text x="548" y="274" fill="#047857" font-size="13.5" font-weight="700">중복 0건 · 피격 3~4→1회</text>
+
+            <!-- Pillar 4 -->
+            <rect x="790" y="118" width="234" height="176" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+            <rect x="790" y="118" width="234" height="36" rx="8" fill="#334155"/>
+            <text x="907" y="141" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">04. 추가 경험 (C++ · Web/AI)</text>
+            <text x="806" y="178" fill="#0f172a" font-size="13.5" font-weight="700">객체지향·백엔드·AI 연동</text>
+            <text x="806" y="202" fill="#334155" font-size="13">• Calamity: 다형성·팩토리 저장</text>
+            <text x="806" y="224" fill="#334155" font-size="13">• SkinGenius: Node.js REST</text>
+            <text x="806" y="246" fill="#334155" font-size="13">• TensorFlow 이미지 분류 연동</text>
+            <text x="806" y="274" fill="#1d4ed8" font-size="13.5" font-weight="700">게임 서버·AI 협업 기반</text>
+          </svg>
+          <figcaption>전체 프로젝트 구성도 — 실전 팀 프로젝트 3종(Unreal Engine 5)과 C++·백엔드/AI 기반 경험 2종의 핵심 담당 영역 및 정량 성과 요약</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 01. PROJECT KNIGHT                                               -->
+    <!-- ================================================================ -->
+    <section id="project-knight" class="section section-alt section-project" tabindex="-1">
+      <div class="container">
+        <div class="project-hero-grid">
+          <div>
+            <p class="eyebrow">Project 01</p>
+            <h2>Project Knight — 거대 보스전 3인칭 액션 RPG</h2>
+            <p class="lead">
+              대검을 든 프로토타입 메카로 거대 괴수 3종(잔열·잔향·흑관)을 공략하는 3인칭 보스전 액션 RPG입니다.
+              전투 타격감·그로기 예측 슬로·3단계 보스 락온·5컷 시네마틱 처형 카메라·컷신 프레임 최적화·커스텀 애님 노드 파이프라인을 주도적으로 설계하고 구현했습니다.
+            </p>
+
+            <dl class="meta-bar">
+              <div class="meta-item">
+                <dt>기간 / 인원</dt>
+                <dd>2026.10 ~ 2026.12 (3개월 · 5인 팀)</dd>
+              </div>
+              <div class="meta-item">
+                <dt>개발 환경</dt>
+                <dd>UE 5.8 · C++ · GAS · Slate · Editor Python</dd>
+              </div>
+              <div class="meta-item">
+                <dt>담당 영역</dt>
+                <dd>GAS 전투·카메라 시스템·커스텀 애님 노드·컷신 최적화</dd>
+              </div>
+            </dl>
+
+            <div class="action-row">
+              <a class="btn btn-primary" href="https://github.com/NBcampUnrealTrack/9th-Team3-Final-Project" target="_blank" rel="noopener noreferrer" aria-label="Project Knight GitHub 저장소">GitHub 저장소</a>
+              <a class="btn" href="https://drive.google.com/file/d/1VBT77sWpDc3SWQyOXhBRGz0OqL9VdNK8/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Project Knight 패키징 빌드 다운로드">패키징 빌드 다운로드</a>
+              <a class="btn" href="https://youtu.be/nopJlFe8O6g" target="_blank" rel="noopener noreferrer" aria-label="Project Knight YouTube 시연 영상">YouTube 시연 영상</a>
+            </div>
+          </div>
+
+          <div class="media-box">
+            <div class="video-embed">
+              <img src="assets/project-knight-hero.jpg" alt="Project Knight 거대 보스전 전투 시연 화면" width="960" height="540" fetchpriority="high">
+              <button
+                type="button"
+                class="video-play-btn"
+                data-youtube-id="nopJlFe8O6g"
+                data-video-title="Project Knight 실제 시연 영상 (YouTube)"
+                aria-label="Project Knight 시연 영상 재생 (YouTube)">
+                <span class="play-badge" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="play-label">시연 영상 재생 (YouTube)</span>
+              </button>
+            </div>
+            <div class="media-caption">
+              <span>Project Knight 핵심 전투·락온·처형 컷신 플레이 영상</span>
+              <a href="https://youtu.be/nopJlFe8O6g" target="_blank" rel="noopener noreferrer">youtu.be/nopJlFe8O6g</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-1. 시스템 아키텍처 (트러블슈팅과 엄격히 분리) -->
+        <div class="sub-block">
+          <div class="sub-heading">
+            <span class="step-badge">ARCHITECTURE</span>
+            <h3>시스템 아키텍처 (모듈 책임 및 인터페이스 흐름)</h3>
+          </div>
+          <p>
+            전투 규칙(GAS), 카메라 모드 스택, 커스텀 애님 노드를 독립 모듈로 분리해 구현하고,
+            팀원이 담당한 보스 AI(StateTree) 및 HUD(CommonUI/MVVM)와는 이벤트·인터페이스 경계로 결합도를 통제했습니다.
+          </p>
+
+          <figure class="diagram-figure">
+            <svg role="img" viewBox="0 0 1000 330" aria-labelledby="diag-pk-arch-title">
+              <title id="diag-pk-arch-title">Project Knight 클라이언트 시스템 아키텍처 및 담당 모듈 구성도</title>
+              <defs>
+                <marker id="pk-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+                </marker>
+              </defs>
+
+              <!-- Row 1: Character -> Ability -> HUD -->
+              <!-- AknightCharacter (일부 구현) -->
+              <rect x="24" y="24" width="276" height="110" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="42" y="50" fill="#1e3a8a" font-size="13" font-family="Consolas, monospace" font-weight="700">AknightCharacter</text>
+              <text x="42" y="76" fill="#0f172a" font-size="16" font-weight="700">플레이어 캐릭터</text>
+              <text x="42" y="102" fill="#334155" font-size="13.5">이동·입력 버퍼·부위 체력 컴포넌트</text>
+
+              <!-- UknightGameplayAbility (직접 구현) -->
+              <rect x="362" y="24" width="276" height="110" rx="8" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="380" y="50" fill="#93c5fd" font-size="13" font-family="Consolas, monospace" font-weight="700">UknightGameplayAbility</text>
+              <text x="380" y="76" fill="#ffffff" font-size="16" font-weight="700">GAS 어빌리티·전투 규칙</text>
+              <text x="380" y="102" fill="#e2e8f0" font-size="13.5">가드·패링·차지·그로기 예측 슬로</text>
+
+              <!-- UknightHUDLayout (팀원 구현) -->
+              <rect x="700" y="24" width="276" height="110" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <text x="718" y="50" fill="#475569" font-size="13" font-family="Consolas, monospace" font-weight="700">UknightHUDLayout</text>
+              <text x="718" y="76" fill="#0f172a" font-size="16" font-weight="700">HUD · CommonUI</text>
+              <text x="718" y="102" fill="#334155" font-size="13.5">뷰모델·UI 레이어(Z1000)·화면 모달</text>
+
+              <!-- Row 2: Camera -> Boss AI -> Anim -->
+              <!-- UknightCameraComponent (직접 구현) -->
+              <rect x="24" y="196" width="276" height="110" rx="8" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="42" y="222" fill="#93c5fd" font-size="13" font-family="Consolas, monospace" font-weight="700">UknightCameraComponent</text>
+              <text x="42" y="248" fill="#ffffff" font-size="16" font-weight="700">카메라 모드 스택·연출</text>
+              <text x="42" y="274" fill="#e2e8f0" font-size="13.5">3단계 가림·5컷 처형·Slate 레터박스</text>
+
+              <!-- AknightBossAIController (팀원 구현) -->
+              <rect x="362" y="196" width="276" height="110" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <text x="380" y="222" fill="#475569" font-size="13" font-family="Consolas, monospace" font-weight="700">AknightBossAIController</text>
+              <text x="380" y="248" fill="#0f172a" font-size="16" font-weight="700">거대 보스 AI (StateTree)</text>
+              <text x="380" y="274" fill="#334155" font-size="13.5">잔열·잔향·흑관 패턴 및 상태 제어</text>
+
+              <!-- UknightAnimInstance (직접 구현) -->
+              <rect x="700" y="196" width="276" height="110" rx="8" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="718" y="222" fill="#93c5fd" font-size="13" font-family="Consolas, monospace" font-weight="700">UknightAnimInstance</text>
+              <text x="718" y="248" fill="#ffffff" font-size="16" font-weight="700">커스텀 애님 노드·노티파이</text>
+              <text x="718" y="274" fill="#e2e8f0" font-size="13.5">HandGripFix·MassLag·657 리타겟</text>
+
+              <!-- Arrows -->
+              <line x1="300" y1="79" x2="354" y2="79" stroke="#334155" stroke-width="2" marker-end="url(#pk-arrow)"/>
+              <text x="331" y="69" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">입력</text>
+
+              <line x1="638" y1="79" x2="692" y2="79" stroke="#334155" stroke-width="2" marker-end="url(#pk-arrow)"/>
+              <text x="669" y="69" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">경고·수치</text>
+
+              <line x1="162" y1="134" x2="162" y2="188" stroke="#334155" stroke-width="2" marker-end="url(#pk-arrow)"/>
+              <text x="172" y="168" fill="#334155" font-size="12" font-weight="700">카메라 타깃</text>
+
+              <line x1="500" y1="134" x2="500" y2="188" stroke="#334155" stroke-width="2" marker-end="url(#pk-arrow)" marker-start="url(#pk-arrow)"/>
+              <text x="510" y="168" fill="#334155" font-size="12" font-weight="700">피격·그로기·처형</text>
+
+              <line x1="354" y1="251" x2="308" y2="251" stroke="#334155" stroke-width="2" marker-end="url(#pk-arrow)"/>
+              <text x="331" y="241" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">가림·경고</text>
+
+              <line x1="692" y1="251" x2="646" y2="251" stroke="#334155" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pk-arrow)"/>
+              <text x="669" y="241" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">모션 연동</text>
+            </svg>
+            <div class="diagram-legend" aria-label="모듈 담당 범례">
+              <span class="legend-item"><span class="legend-swatch owned" aria-hidden="true"></span>직접 구현 (핵심 담당)</span>
+              <span class="legend-item"><span class="legend-swatch partial" aria-hidden="true"></span>일부 구현 (협업)</span>
+              <span class="legend-item"><span class="legend-swatch team" aria-hidden="true"></span>팀원 구현 (인터페이스 연동)</span>
+            </div>
+            <figcaption>Project Knight 클라이언트 서비스 구조도 — 구현 책임을 명확히 분리하고 이벤트·태그 경계로 연동</figcaption>
+          </figure>
+        </div>
+
+        <!-- 1-2. 핵심 기능 구현 -->
+        <div id="pk-features" class="sub-block">
+          <div class="sub-heading">
+            <span class="step-badge">CORE FEATURES</span>
+            <h3>핵심 카메라·전투 시스템 구현 및 자동화 검증</h3>
+          </div>
+
+          <!-- Feature 1 -->
+          <article class="feature-split">
+            <div>
+              <h4>기능 1. 거대 보스전 3단계 가림 대응 및 공중 락온 카메라</h4>
+              <ul class="clean-list">
+                <li><strong>문제 인식 및 목표:</strong> 초근접 보스전과 좁은 통로에서 벽 뚫림·모서리 펌핑이 발생하고, 고고도 비행 보스 락온 시 1프레임 180° 급회전(짐벌 튐)이 일어나는 현상을 감지해 시인성과 조작 안정성을 확보했습니다.</li>
+                <li><strong>설계 및 구현:</strong> Strategy/Stack 패턴(<code>UknightCameraMode_LockOn</code>)과 Modifier 파이프라인으로 지형 충돌(<code>AknightCameraVolume</code> 1초 캐시·<code>RecoveryHoldTime 0.14s</code>)과 보스 실루엣·디더 마스크를 3단계로 계층화했습니다. 공중 락온에는 고도 비례 암(<code>+170cm</code>, 상한 <code>900cm</code>)·FOV(<code>+9°</code>)·<code>MaxYawSpeed(320°/s)</code> 지수 보간·머리 위 감쇠(<code>140cm</code>)를 적용했습니다.</li>
+                <li><strong>정량 검증 결과:</strong> <code>L_Raid03</code> 진입 통로 가림 <strong>38% → 0%</strong> 실측, 카메라·캐릭터 자동화 테스트 <strong>5종 전원 통과(에러·경고 0건)</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <figure class="diagram-figure diagram-inline">
+                <svg role="img" viewBox="0 0 460 250" aria-labelledby="diag-pk-occ-title">
+                  <title id="diag-pk-occ-title">거대 보스전 3단계 가림 계층화 및 공중 락온 안정화 흐름도</title>
+                  <defs>
+                    <marker id="occ-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>
+                    </marker>
+                  </defs>
+                  <rect x="14" y="14" width="432" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                  <text x="28" y="37" fill="#1e3a8a" font-size="14" font-weight="700">1단계 · 지형/벽 충돌 &amp; CameraVolume</text>
+                  <text x="28" y="59" fill="#334155" font-size="13">1초 주기 캐시 + RecoveryHoldTime(0.14s)로 모서리 펌핑 차단</text>
+
+                  <line x1="230" y1="72" x2="230" y2="94" stroke="#1d4ed8" stroke-width="2" marker-end="url(#occ-arrow)"/>
+
+                  <rect x="14" y="98" width="432" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                  <text x="28" y="121" fill="#1e3a8a" font-size="14" font-weight="700">2단계 · 보스 몸체 가림 분리</text>
+                  <text x="28" y="143" fill="#334155" font-size="13">외벽 투명화 없이 보스 실루엣·부분 디더 마스크만 선택 적용</text>
+
+                  <line x1="230" y1="156" x2="230" y2="178" stroke="#1d4ed8" stroke-width="2" marker-end="url(#occ-arrow)"/>
+
+                  <rect x="14" y="182" width="432" height="58" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                  <text x="28" y="205" fill="#047857" font-size="14" font-weight="700">3단계 · 고고도 공중 락온 감쇠</text>
+                  <text x="28" y="227" fill="#334155" font-size="13">암 +170cm · FOV +9° · Yaw 320°/s 상한 · 머리 위 140cm 감쇠</text>
+                </svg>
+                <figcaption>3단계 가림 계층화 흐름 (실제 플레이 클립 삽입 가능 영역)</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- 자동화 테스트 5종 명시 테이블 (면접 압박 질문 선제 차단) -->
+          <div class="table-wrap">
+            <table>
+              <caption>Project Knight 카메라·캐릭터 자동화 회귀 테스트 5종 명세 (전원 PASS · 에러/경고 0건)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">자동화 테스트 식별자</th>
+                  <th scope="col">검증 시나리오 및 회귀 기준</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><code>Knight.Camera.LockOnStability</code></td>
+                  <td>벽 충돌 복귀 홀드(펌핑 방지) 및 고고도 보스 락온 시 Yaw 급회전 감쇠 검증</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><code>Knight.Camera.GroggyAndWarning</code></td>
+                  <td>그로기 예측 슬로 종료 유예(<code>0.1s</code>) 및 패링/가드불가 공격 경고 알파 검증</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><code>Knight.Camera.CombatFeedback</code></td>
+                  <td><code>CameraShakeScale=0%</code>에서도 비모션 전투 경고(<code>HoldStatusEdge</code>) 유지 검증</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><code>Knight.Camera.RadialPull.EnvelopeAndProjection</code></td>
+                  <td>전투 연출 방사형 카메라 당김 엔벨로프 및 화면 투영 안정성 검증</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><code>Knight.Character.AdaptiveRim</code></td>
+                  <td>어두운 전투 환경 및 보스 가림 상황에서 캐릭터 적응형 림라이트 시인성 검증</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Feature 2 -->
+          <article class="feature-split">
+            <div>
+              <h4>기능 2. 최후 궁극기 3막 5컷 시네마틱 처형 카메라 &amp; 실시간 회피</h4>
+              <ul class="clean-list">
+                <li><strong>문제 인식 및 목표:</strong> 3보스(잔열·잔향·흑관) 5컷 처형 중 피직스가 없는 날개 막과 2배 이상 부풀려진 다운 래그돌 바운드가 렌즈를 가려 검은 화면이 발생하고, 사용자 FOV 클램프가 시네마틱 구도를 왜곡하는 문제를 해결했습니다.</li>
+                <li><strong>설계 및 구현:</strong> 매 프레임 골반(<code>70cm</code>)·가슴(<code>140cm</code>) 2포인트 시선 검사 후 <strong>상승(Lift) → ±35~180° 재조준(Re-aim, 쿨다운 0.35s) → 앞당김(Pull-in)</strong> 4단계 회피를 적용했습니다. <code>ACineCameraActor</code> 뷰타깃은 사용자 FOV 클램프에서 분리하고, <code>GameMode</code> 요청 ID 선소모 승인으로 승패 판정을 안전하게 확정했습니다.</li>
+                <li><strong>검증 근거 및 결과:</strong> 흑관 처형 <code>1280×720</code> PIE 전 프레임 로깅(매 프레임 카메라-나이트 거리 및 골반·가슴 시선 차단 여부 자동 기록) 기준 <strong>전 구간 거리 280~690cm 유지 · 검은 화면 0건</strong>을 달성했습니다.</li>
+              </ul>
+            </div>
+            <div>
+              <figure class="diagram-figure diagram-inline">
+                <svg role="img" viewBox="0 0 460 250" aria-labelledby="diag-pk-exec-title">
+                  <title id="diag-pk-exec-title">5컷 처형 카메라 4단계 실시간 가림 회피 상태 흐름도</title>
+                  <defs>
+                    <marker id="exec-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+                    </marker>
+                  </defs>
+                  <rect x="14" y="14" width="204" height="66" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+                  <text x="26" y="38" fill="#b91c1c" font-size="14" font-weight="700">1. 시선 차단 감지</text>
+                  <text x="26" y="60" fill="#334155" font-size="12.5">골반(70cm)·가슴(140cm)</text>
+
+                  <line x1="218" y1="47" x2="238" y2="47" stroke="#334155" stroke-width="2" marker-end="url(#exec-arrow)"/>
+
+                  <rect x="242" y="14" width="204" height="66" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                  <text x="254" y="38" fill="#1e3a8a" font-size="14" font-weight="700">2. 상승 회피 (Lift)</text>
+                  <text x="254" y="60" fill="#334155" font-size="12.5">수직 오프셋으로 앞발 회피</text>
+
+                  <line x1="344" y1="80" x2="344" y2="106" stroke="#334155" stroke-width="2" marker-end="url(#exec-arrow)"/>
+
+                  <rect x="242" y="110" width="204" height="66" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                  <text x="254" y="134" fill="#1e3a8a" font-size="14" font-weight="700">3. ±35~180° 재조준</text>
+                  <text x="254" y="156" fill="#334155" font-size="12.5">Branch-and-Bound 탐색</text>
+
+                  <line x1="242" y1="143" x2="222" y2="143" stroke="#334155" stroke-width="2" marker-end="url(#exec-arrow)"/>
+
+                  <rect x="14" y="110" width="204" height="66" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                  <text x="26" y="134" fill="#047857" font-size="14" font-weight="700">4. 앞당김 (Pull-in)</text>
+                  <text x="26" y="156" fill="#334155" font-size="12.5">280~690cm 안전 거리 고정</text>
+
+                  <rect x="14" y="194" width="432" height="44" rx="6" fill="#0f172a"/>
+                  <text x="230" y="221" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">FOV 클램프 분리 + GameMode 요청 ID 선소모 승인 → 검은 화면 0건</text>
+                </svg>
+                <figcaption>5컷 처형 카메라 4단계 회피 및 승패 판정 보호 구조</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+
+        <!-- 1-3. 핵심 트러블슈팅 (4단계 절차 + 테스트 케이스 비교) -->
+        <div id="pk-ts-fps" class="sub-block">
+          <div class="sub-heading">
+            <span class="step-badge ts">TROUBLESHOOTING</span>
+            <h3>구조적 트러블슈팅 (4단계 문제 해결 절차)</h3>
+          </div>
+
+          <!-- TS 1: Cutscene FPS Optimization -->
+          <article class="ts-card">
+            <div class="ts-header">
+              <div>
+                <h4>트러블슈팅 1. 보스 처치 피니시·최후 궁극기 처형 컷신 프레임 저하 최적화</h4>
+                <p>RTX 4070 Laptop · <code>2560×1440</code> PIE · 60 FPS 제한 환경(<code>L_Raid01</code>·<code>L_Raid03</code>) 실측 기반 해결</p>
+              </div>
+              <span class="result-pill">최저 36.7 → 59.5 FPS · 스파이크 -94%</span>
+            </div>
+
+            <ol class="steps-4" role="list">
+              <li class="step-card">
+                <span class="step-num">STEP 1 · 현상 식별</span>
+                <p>20~35m 와이드 샷 보스 처치 컷신에서 플레이어 시점으로 복귀(<code>Return</code>)하는 구간마다 최저 <strong>36.7 FPS</strong>(최대 프레임 타임 27.3ms)까지 급락하는 끊김 현상을 발견했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 2 · 원인 검증</span>
+                <p>이펙트 과다로 단정하지 않고 <code>csvprofile</code>과 <code>r.GPUCsvStatsEnabled=1</code>(44개 GPU 패스)로 분리 계측했습니다. ① <strong>56.4m/s 고속 블렌드</strong>에 의한 60,476개 동적 인스턴스 컬링(최대 31.3ms)·VSM 그림자(7.27ms, 드로우콜 243)·Lumen 캐시 연쇄 무효화, ② 매 프레임 <strong>Filmback 리사이즈</strong>에 의한 렌더타깃 재할당(7.54ms), ③ 착지 <code>LoadSynchronous()</code> 히치, ④ 처형 컷 날개 막 매 틱 힙 할당이 복합 원인임을 확신했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
+                <p>
+                  <strong>Case A (레터박스):</strong> Filmback 종횡비 조절 유지 시 매 프레임 <code>ConstrainedViewRect</code> 재할당이 지속됨 → <code>bConstrainAspectRatio=false</code>로 해상도를 고정하고 경량 Slate <code>SLeafWidget(ZOrder 900)</code> 검은 바 2개로 전환해 HUD(1000) 가독성까지 함께 확보.<br>
+                  <strong>Case B (복귀 방식):</strong> 원거리 블렌드 속도 완화 시에도 VSM/가시성 캐시 스톨 잔존 → <strong>6m 임계값 분기</strong>(6m 이하 블렌드 / 6m 초과 <code>SetViewTarget + SetGameCameraCutThisFrame()</code> 컷 복귀)로 캐시 무효화 제거.<br>
+                  <strong>Case C (CPU/로딩):</strong> <code>Start()</code> 비동기 프리로드, <code>GetBodyCenter()</code> 프레임 캐싱, <code>TInlineAllocator</code> + AABB 빠른 거절 + Branch-and-Bound 가지치기(39→3샘플) 적용.
+                </p>
+              </li>
+              <li class="step-card step-result">
+                <span class="step-num">STEP 4 · 전후 정량 검증</span>
+                <p>동일 <code>L_Raid01</code> PIE 재측정 기준 <code>Return</code> 최저 <strong>36.7 → 59.5 FPS</strong>, <code>DrawSceneCommand_StartDelay</code> <strong>22.6 → 0.1ms(-99.6%)</strong>, <code>Visibility Wait</code> <strong>18.8 → 6.9ms(-63%)</strong>, 19ms 초과 스파이크 <strong>17 → 1프레임(-94%)</strong>으로 안정화했습니다.</p>
+              </li>
+            </ol>
+
+            <!-- Diagram 3: Cutscene Bottleneck Before / After -->
+            <figure class="diagram-figure">
+              <svg role="img" viewBox="0 0 1000 260" aria-labelledby="diag-pk-fps-title">
+                <title id="diag-pk-fps-title">보스 처치 컷신 최적화 전후 파이프라인 비교 다이어그램</title>
+                <defs>
+                  <marker id="fps-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+                  </marker>
+                  <marker id="fps-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#047857"/>
+                  </marker>
+                </defs>
+
+                <!-- BEFORE ROW -->
+                <rect x="16" y="18" width="96" height="92" rx="6" fill="#b91c1c"/>
+                <text x="64" y="58" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">BEFORE</text>
+                <text x="64" y="80" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">36.7 FPS</text>
+
+                <rect x="132" y="18" width="246" height="92" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+                <text x="148" y="45" fill="#991b1b" font-size="14" font-weight="700">Filmback 매 프레임 리사이즈</text>
+                <text x="148" y="68" fill="#334155" font-size="13">ConstrainedViewRect 변경</text>
+                <text x="148" y="90" fill="#334155" font-size="13">→ TSR·Lumen·HZB 재할당</text>
+
+                <line x1="378" y1="64" x2="404" y2="64" stroke="#b91c1c" stroke-width="2" marker-end="url(#fps-red)"/>
+
+                <rect x="410" y="18" width="276" height="92" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+                <text x="426" y="45" fill="#991b1b" font-size="14" font-weight="700">56.4m/s 원거리 블렌드 + 동기 로드</text>
+                <text x="426" y="68" fill="#334155" font-size="13">6만 인스턴스 컬링(31.3ms) + VSM(243 DC)</text>
+                <text x="426" y="90" fill="#334155" font-size="13">착지 LoadSynchronous() 히치</text>
+
+                <line x1="686" y1="64" x2="712" y2="64" stroke="#b91c1c" stroke-width="2" marker-end="url(#fps-red)"/>
+
+                <rect x="718" y="18" width="266" height="92" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+                <text x="734" y="45" fill="#991b1b" font-size="14" font-weight="700">GPU/RT 연쇄 스톨 발생</text>
+                <text x="734" y="68" fill="#334155" font-size="13">StartDelay 22.6ms · Visibility 18.8ms</text>
+                <text x="734" y="90" fill="#b91c1c" font-size="13" font-weight="700">19ms 초과 스파이크 17프레임</text>
+
+                <!-- AFTER ROW -->
+                <rect x="16" y="146" width="96" height="92" rx="6" fill="#047857"/>
+                <text x="64" y="186" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">AFTER</text>
+                <text x="64" y="208" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">59.5 FPS</text>
+
+                <rect x="132" y="146" width="246" height="92" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                <text x="148" y="173" fill="#065f46" font-size="14" font-weight="700">Slate SLeafWidget 레터박스</text>
+                <text x="148" y="196" fill="#334155" font-size="13">해상도 고정 + ZOrder 900 오버레이</text>
+                <text x="148" y="218" fill="#334155" font-size="13">→ 렌더타깃 재할당 0건 · HUD 유지</text>
+
+                <line x1="378" y1="192" x2="404" y2="192" stroke="#047857" stroke-width="2" marker-end="url(#fps-green)"/>
+
+                <rect x="410" y="146" width="276" height="92" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                <text x="426" y="173" fill="#065f46" font-size="14" font-weight="700">6m 컷 복귀 + 비동기 프리로드</text>
+                <text x="426" y="196" fill="#334155" font-size="13">SetGameCameraCutThisFrame()</text>
+                <text x="426" y="218" fill="#334155" font-size="13">RequestAsyncLoad · TInlineAllocator</text>
+
+                <line x1="686" y1="192" x2="712" y2="192" stroke="#047857" stroke-width="2" marker-end="url(#fps-green)"/>
+
+                <rect x="718" y="146" width="266" height="92" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                <text x="734" y="173" fill="#065f46" font-size="14" font-weight="700">60 FPS 안정 프레임 달성</text>
+                <text x="734" y="196" fill="#334155" font-size="13">StartDelay 0.1ms · Visibility 6.9ms</text>
+                <text x="734" y="218" fill="#047857" font-size="13" font-weight="700">19ms 초과 스파이크 1프레임 (-94%)</text>
+              </svg>
+              <figcaption>보스 처치 컷신 최적화 전후 파이프라인 구조 비교 (동일 조건 <code>L_Raid01</code> 2560×1440 PIE 계측)</figcaption>
+            </figure>
+
+            <div class="table-wrap">
+              <table>
+                <caption>동일 조건 PIE(<code>L_Raid01</code>) <code>csvprofile</code> 전후 실측 지표 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">계측 지표</th>
+                    <th scope="col">최적화 전 (Before)</th>
+                    <th scope="col">최적화 후 (After)</th>
+                    <th scope="col">개선 폭</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>Return</code> 구간 FPS (평균 / 최저)</th>
+                    <td class="num-before">55.8 / 36.7 FPS</td>
+                    <td class="num-after">60.0 / 59.5 FPS</td>
+                    <td class="num-after">최저 +22.8 FPS</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>DrawSceneCommand_StartDelay</code> (최대)</th>
+                    <td class="num-before">22.6 ms</td>
+                    <td class="num-after">0.1 ms</td>
+                    <td class="num-after">-99.6%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>RenderThread / Visibility Wait</code> (최대)</th>
+                    <td class="num-before">18.8 ms</td>
+                    <td class="num-after">6.9 ms</td>
+                    <td class="num-after">-63%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>DrawCall / ShadowDepths</code> (최대)</th>
+                    <td class="num-before">243 DC</td>
+                    <td class="num-after">160 DC</td>
+                    <td class="num-after">-34%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">컷신 중 19ms 초과 스파이크</th>
+                    <td class="num-before">17 프레임</td>
+                    <td class="num-after">1 프레임</td>
+                    <td class="num-after">-94%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- [영상 교체 영역] 전·중·후 비교 영상 슬롯 -->
+            <div class="clip-slot">
+              <p class="clip-slot-title">단계별 검증 미디어 구성 (전·중·후 비교 클립 연동 가이드)</p>
+              <ol class="clip-steps" role="list">
+                <li><strong>1. 문제 재현 (Before)</strong><code>L_Raid01</code> Return 구간 36.7 FPS 프레임 드랍 구간 녹화</li>
+                <li><strong>2. 원인 계측 (Profiling)</strong><code>csvprofile</code> + GPU CSV 44패스(ShadowDepths/Visibility) 계측</li>
+                <li><strong>3. 개선 검증 (After)</strong>Slate 레터박스 + 6m 컷 복귀 적용 후 59.5 FPS 유지 구간 녹화</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- TS 2: Data-Driven Combat Feedback & Custom Anim Node Pipeline -->
+          <article class="ts-card">
+            <div class="ts-header">
+              <div>
+                <h4>트러블슈팅 2. 데이터 주도 전투 피드백 분리 &amp; 657개 애니메이션 일괄 보정 파이프라인</h4>
+                <p>접근성 설정 충돌 해소 및 대규모 리타겟 오차 자동 보정 아키텍처</p>
+              </div>
+              <span class="result-pill">백화 19.6→3.0% · 가드 각도 37~40°→8°</span>
+            </div>
+
+            <ol class="steps-4" role="list">
+              <li class="step-card">
+                <span class="step-num">STEP 1 · 현상 식별</span>
+                <p>유저 테스트에서 화면 흔들림 0% 설정 시 전투 경고까지 소실되고 퍼펙트 가드 섬광이 과도한 문제, 그리고 리타겟 직후 루트 모션 100배 폭주(1.64m→164m)·손 축 29° 편차·가드 왼팔 4~5cm 뜸 현상을 발견했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 2 · 원인 검증</span>
+                <p>프레임 휘도 측정으로 코드 하한이 <code>DA_CameraImpact</code>를 덮어쓰고 모션 자극과 경고가 단일 배율에 묶인 원인을 확인했습니다. 리타겟 오차는 <code>AnimPoseExtensions.get_reference_pose</code>로 UI에 1로 보이던 실제 루트 스케일이 100임을 규명하고, PIE에서 3cm 간격으로 팔-칼날 편차를 실측했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
+                <p>
+                  <strong>전투 피드백:</strong> 코드 하한·3중 셰이크를 제거하고 비모션 경고(<code>HoldStatusEdge</code>)를 모션 자극(색수차·비네트·공격 킥)과 분리했으며, 그로기 안전 제한을 <code>판정 끝 + 0.1s</code>로 연장했습니다.<br>
+                  <strong>애니메이션:</strong> 657개 시퀀스 개별 수작업 보정 대신 수정 스켈레톤 자동 리타겟 + 커스텀 AnimGraph 노드(<code>FAnimNode_knightHandGripFix</code>·<code>MassLag</code>) + 장갑/칼날 두께 데이터화를 적용하고, CVar 토글(0/1)로 전후 체감을 즉시 비교 검증했습니다.
+                </p>
+              </li>
+              <li class="step-card step-result">
+                <span class="step-num">STEP 4 · 전후 정량 검증</span>
+                <p>퍼펙트 가드 백화 면적 <strong>19.6% → 3.0%</strong>(근접 32.5% → 5.4%), 결과 없는 예측 슬로 <strong>0건</strong>을 달성했습니다. 가드 아래팔-칼날 각도는 <strong>37~40° → 약 8°</strong>, 틈은 <strong>1.3~5.6cm → 0~1.5cm</strong>로 개선해 신규 애니메이션 추가 시 무수작업 보정 파이프라인을 확립했습니다.</p>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <!-- 1-4. 프로젝트 회고 (본문 내용과 100% 일치) -->
+        <aside class="retro-card" aria-label="Project Knight 프로젝트 회고">
+          <div class="sub-heading sub-heading-plain">
+            <span class="step-badge retro">RETROSPECTIVE</span>
+            <h3>프로젝트 회고 (Project Knight)</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>실측 기반 병목 분리:</strong> 컷신 프레임 드랍의 원인을 직관으로 추정하지 않고 <code>csvprofile</code>과 44개 GPU 패스로 분리 계측해 렌더타깃 재할당과 고속 블렌드 캐시 무효화를 각각 구조적으로 해결하는 기준을 정립했습니다.</li>
+            <li><strong>데이터 주도 설계와 회귀 고정:</strong> 접근성(흔들림 0%)과 전투 시인성이 충돌하지 않도록 모션 자극과 비모션 경고를 데이터 계층에서 분리하고, 자동화 테스트 5종으로 후속 수정 시 회귀를 차단했습니다.</li>
+            <li><strong>확장 가능한 파이프라인 우선:</strong> 수백 개 에셋의 반복 오차를 수작업으로 덮지 않고 Editor Python 실측과 커스텀 AnimGraph 노드로 일괄 보정함으로써 콘텐츠 확장 비용을 구조적으로 낮췄습니다.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 02. THE OPERATE                                                  -->
+    <!-- ================================================================ -->
+    <section id="the-operate" class="section section-project" tabindex="-1">
+      <div class="container">
+        <p class="eyebrow">Project 02</p>
+        <h2>The Operate — 4~6인 멀티플레이어 수학 카드 추리 게임</h2>
+        <p class="lead">
+          수학 연산과 인디언 포커식 심리전을 결합한 3D 멀티플레이 전략 게임입니다.
+          Steam OSS 비동기 세션 상태 머신, 3D 닉네임 HUD·외형·시선 추적 멀티플레이 동기화, 서버 권한 정답 판정 보강을 담당했습니다.
+        </p>
+
+        <dl class="meta-bar">
+          <div class="meta-item">
+            <dt>기간 / 인원</dt>
+            <dd>2026.08 ~ 2026.09 (2개월 · 5인 팀)</dd>
+          </div>
+          <div class="meta-item">
+            <dt>개발 환경</dt>
+            <dd>UE 5.8 · C++ · Online Subsystem Steam · Replication</dd>
+          </div>
+          <div class="meta-item">
+            <dt>담당 영역</dt>
+            <dd>Steam 세션 상태 머신 · 캐릭터 3D HUD/외형/시선 동기화 · 서버 판정</dd>
+          </div>
+        </dl>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://github.com/NBcampUnrealTrack/9th-Team6-CH4-Project" target="_blank" rel="noopener noreferrer" aria-label="The Operate GitHub 저장소">GitHub 저장소</a>
+        </div>
+
+        <!-- 2-1. 멀티플레이 라운드 & Steam 세션 아키텍처 (원본 13p 극소 다이어그램 대체) -->
+        <div class="sub-block">
+          <div class="sub-heading">
+            <span class="step-badge">ARCHITECTURE</span>
+            <h3>멀티플레이 라운드 페이즈 및 Steam 세션 아키텍처</h3>
+          </div>
+          <figure class="diagram-figure">
+            <svg role="img" viewBox="0 0 1000 250" aria-labelledby="diag-to-arch-title">
+              <title id="diag-to-arch-title">The Operate 멀티플레이 라운드 상태 흐름 및 Steam OSS 연동 구조도</title>
+              <defs>
+                <marker id="to-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+                </marker>
+              </defs>
+
+              <!-- Node 1 -->
+              <rect x="16" y="42" width="180" height="106" rx="8" fill="#1e3a8a"/>
+              <text x="106" y="72" text-anchor="middle" fill="#93c5fd" font-size="12.5" font-weight="700">STEAM OSS (담당)</text>
+              <text x="106" y="96" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">세션 생성·입장</text>
+              <text x="106" y="122" text-anchor="middle" fill="#e2e8f0" font-size="12.5">FSM · 친구 초대 · 필터링</text>
+
+              <line x1="196" y1="95" x2="226" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#to-arrow)"/>
+
+              <!-- Node 2 -->
+              <rect x="232" y="42" width="194" height="106" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <text x="329" y="70" text-anchor="middle" fill="#475569" font-size="12.5" font-weight="700">PHASE 1</text>
+              <text x="329" y="94" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">WaitingToStart</text>
+              <text x="329" y="118" text-anchor="middle" fill="#334155" font-size="12.5">4~6인 입장 · 전원 Ready</text>
+              <text x="329" y="137" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700">외형·3D 닉네임 OnRep</text>
+
+              <line x1="426" y1="95" x2="456" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#to-arrow)"/>
+
+              <!-- Node 3 -->
+              <rect x="462" y="42" width="234" height="106" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="579" y="70" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">PHASE 2 (서버 권한 보강)</text>
+              <text x="579" y="94" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">SubmittingFormulas</text>
+              <text x="579" y="118" text-anchor="middle" fill="#334155" font-size="12.5">수식 제출 · 공개 카드 제외</text>
+              <text x="579" y="137" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">서버 제출자 인덱스 재확정</text>
+
+              <!-- Split to Phase 3A & 3B -->
+              <path d="M 696 72 L 742 52" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#to-arrow)"/>
+              <path d="M 696 118 L 742 146" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#to-arrow)"/>
+
+              <!-- Node 4A -->
+              <rect x="748" y="16" width="236" height="82" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <text x="866" y="42" text-anchor="middle" fill="#b45309" font-size="12.5" font-weight="700">전원 오답 → PHASE 3A</text>
+              <text x="866" y="65" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="700">GuessingCards (추리)</text>
+              <text x="866" y="86" text-anchor="middle" fill="#334155" font-size="12.5">카드 숫자 공개 후 재제출</text>
+
+              <!-- Node 4B -->
+              <rect x="748" y="114" width="236" height="82" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+              <text x="866" y="140" text-anchor="middle" fill="#047857" font-size="12.5" font-weight="700">정답 일치 → PHASE 3B</text>
+              <text x="866" y="163" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="700">RoundResult (점수 판정)</text>
+              <text x="866" y="184" text-anchor="middle" fill="#334155" font-size="12.5">점수 반영 후 다음 라운드 전환</text>
+
+              <!-- Loop back arrow -->
+              <path d="M 866 196 L 866 226 L 329 226 L 329 156" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#to-arrow)"/>
+              <text x="598" y="218" text-anchor="middle" fill="#475569" font-size="12.5" font-weight="700">다음 라운드(WaitingGame) 복귀</text>
+            </svg>
+            <figcaption>The Operate 멀티플레이 라운드 페이즈 흐름과 Steam 세션·서버 판정 연동 구조</figcaption>
+          </figure>
+        </div>
+
+        <!-- 2-2. 트러블슈팅 1: 비동기 세션 FSM -->
+        <div id="to-ts-session" class="sub-block">
+          <div class="sub-heading">
+            <span class="step-badge ts">TROUBLESHOOTING</span>
+            <h3>멀티플레이 네트워크 트러블슈팅 (4단계 절차)</h3>
+          </div>
+
+          <article class="ts-card">
+            <div class="ts-header">
+              <div>
+                <h4>트러블슈팅 1. Steam OSS 비동기 세션 파기 지연으로 인한 재접속 충돌 해소</h4>
+                <p>방 퇴장 직후 재생성·재참가 및 친구 초대 수락 시 발생하는 <code>AlreadyInSession</code> 무한 로딩 해결</p>
+              </div>
+              <span class="result-pill">AlreadyInSession 충돌 0건</span>
+            </div>
+
+            <ol class="steps-4" role="list">
+              <li class="step-card">
+                <span class="step-num">STEP 1 · 현상 식별</span>
+                <p>방을 퇴장한 직후 새 방을 생성하거나 다른 방에 참가할 때 접속이 실패하고 무한 로딩에 빠지며, 타 게임 세션이 검색 목록에 섞이는 현상을 발견했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 2 · 원인 검증</span>
+                <p>반복 퇴장·재참가 시나리오 로그를 추적해 Steam 백엔드의 <code>DestroySession</code> 비동기 파기가 끝나기 전에 <code>CreateSession</code>/<code>JoinSession</code>이 호출되면서 <code>AlreadyInSession</code> 오류가 발생함을 확인했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
+                <p>
+                  <strong>Case A (고정 지연 타이머):</strong> 네트워크 지연이 긴 환경에서 파기 완료 전에 타이머가 만료되어 재현 실패.<br>
+                  <strong>Case B (유한 상태 머신 채택):</strong> <code>PendingSessionAction</code> FSM에 후속 요청을 보류하고, <code>OnDestroySessionComplete</code> 콜백 수신 시점에만 생성·참가를 실행(동기 실패 폴백 포함). 전용 키(<code>OPERATOR_APP</code>) 필터링과 초대 델리게이트를 통합했습니다.
+                </p>
+              </li>
+              <li class="step-card step-result">
+                <span class="step-num">STEP 4 · 전후 정량 검증</span>
+                <p>퇴장 직후 재생성·재참가·Steam 오버레이 친구 초대 반복 테스트에서 <strong><code>AlreadyInSession</code> 충돌 0건</strong>과 잔존·무효 세션 매칭 제거를 달성했습니다.</p>
+              </li>
+            </ol>
+
+            <!-- Diagram 4B: Session FSM Before/After (AI 과밀 카드 16p 대체) -->
+            <figure class="diagram-figure">
+              <svg role="img" viewBox="0 0 1000 225" aria-labelledby="diag-to-fsm-title">
+                <title id="diag-to-fsm-title">PendingSessionAction 상태 머신 도입 전후 Steam 세션 흐름 비교</title>
+                <defs>
+                  <marker id="fsm-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+                  </marker>
+                  <marker id="fsm-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#047857"/>
+                  </marker>
+                </defs>
+
+                <!-- Before -->
+                <rect x="16" y="18" width="90" height="74" rx="6" fill="#b91c1c"/>
+                <text x="61" y="61" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">BEFORE</text>
+
+                <rect x="128" y="18" width="175" height="74" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                <text x="215" y="50" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">방 퇴장 요청</text>
+                <text x="215" y="72" text-anchor="middle" fill="#475569" font-size="12.5">DestroySession 시작</text>
+
+                <line x1="303" y1="55" x2="340" y2="55" stroke="#b91c1c" stroke-width="2" marker-end="url(#fsm-red)"/>
+
+                <rect x="346" y="18" width="235" height="74" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+                <text x="463" y="50" text-anchor="middle" fill="#991b1b" font-size="14" font-weight="700">파기 완료 전 즉시 요청</text>
+                <text x="463" y="72" text-anchor="middle" fill="#334155" font-size="12.5">Create / JoinSession 동시 진입</text>
+
+                <line x1="581" y1="55" x2="618" y2="55" stroke="#b91c1c" stroke-width="2" marker-end="url(#fsm-red)"/>
+
+                <rect x="624" y="18" width="360" height="74" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                <text x="804" y="50" text-anchor="middle" fill="#b91c1c" font-size="14.5" font-weight="700">AlreadyInSession 충돌 발생</text>
+                <text x="804" y="72" text-anchor="middle" fill="#334155" font-size="12.5">접속 실패 및 무한 로딩</text>
+
+                <!-- After -->
+                <rect x="16" y="124" width="90" height="78" rx="6" fill="#047857"/>
+                <text x="61" y="169" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">AFTER</text>
+
+                <rect x="128" y="124" width="175" height="78" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.8"/>
+                <text x="215" y="156" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">기존 세션 감지</text>
+                <text x="215" y="178" text-anchor="middle" fill="#475569" font-size="12.5">DestroySession 실행</text>
+
+                <line x1="303" y1="163" x2="340" y2="163" stroke="#047857" stroke-width="2" marker-end="url(#fsm-green)"/>
+
+                <rect x="346" y="124" width="215" height="78" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="453" y="156" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">FSM: Pending 보관</text>
+                <text x="453" y="178" text-anchor="middle" fill="#334155" font-size="12.5">PendingSessionAction 저장</text>
+
+                <line x1="561" y1="163" x2="598" y2="163" stroke="#047857" stroke-width="2" marker-end="url(#fsm-green)"/>
+
+                <rect x="604" y="124" width="192" height="78" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                <text x="700" y="156" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700">파기 완료 콜백 수신</text>
+                <text x="700" y="178" text-anchor="middle" fill="#334155" font-size="12">OnDestroySessionComplete</text>
+
+                <line x1="796" y1="163" x2="824" y2="163" stroke="#047857" stroke-width="2" marker-end="url(#fsm-green)"/>
+
+                <rect x="830" y="124" width="154" height="78" rx="6" fill="#047857"/>
+                <text x="907" y="156" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">정상 생성·입장</text>
+                <text x="907" y="178" text-anchor="middle" fill="#a7f3d0" font-size="12.5">충돌 0건 보장</text>
+              </svg>
+              <figcaption>비동기 세션 파기 지연 해결 타임라인 — 타이머 대기 대신 완료 콜백 + 상태 머신으로 실행 순서 보장</figcaption>
+            </figure>
+          </article>
+
+          <!-- TS 2: Server Authority & Multiplayer Sync -->
+          <article class="ts-card">
+            <div class="ts-header">
+              <div>
+                <h4>트러블슈팅 2. 서버 권한 제출자 확정 &amp; 원격 클라이언트 동기화 4종 해소</h4>
+                <p>지속 상태(<code>PlayerState OnRep</code>)와 일회성 연출(<code>Multicast RPC</code>) 역할 분리 및 시선 축 정규화</p>
+              </div>
+              <span class="result-pill">원격 미동기화 4종 → 0종</span>
+            </div>
+
+            <ol class="steps-4" role="list">
+              <li class="step-card">
+                <span class="step-num">STEP 1 · 현상 식별</span>
+                <p>4~6인 멀티플레이 환경에서 커스터마이징 외형·3D 닉네임·시선 추적(Head Look-At)·이모트가 원격 클라이언트에 누락되고, 시선 이동 시 목이 옆으로 꺾이며, 수식 제출 시 제출자 판정이 어긋나는 오류를 발견했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 2 · 원인 검증</span>
+                <p>네트워크 로그로 ① 입장·빙의·3D 위젯 생성 시점 차이로 인한 <code>OnRep</code> 누락, ② <code>Yaw=-90°</code> 메시 공간에 월드 Pitch를 그대로 대입한 축 오차, ③ 제출 구조체의 동명 변수(<code>PlayerIndex</code>)에 클라이언트 카드 인덱스가 잘못 매핑된 원인을 규명했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
+                <p>지속 상태(외형·닉네임)는 <code>GameInstance → PlayerState OnRep</code> + 위젯 미생성 시 재시도 타이머로, 일회성 이모트는 <code>Multicast RPC</code>로 분리했습니다. 시선은 메시 공간 기준 Roll/Yaw로 재매핑·정규화(<code>Normalize</code>)하고, 서버 정답 검증 시 공개 카드 제외 및 실제 요청자 인덱스 서버 재확정을 적용했습니다.</p>
+              </li>
+              <li class="step-card step-result">
+                <span class="step-num">STEP 4 · 전후 정량 검증</span>
+                <p>원격 클라이언트 미동기화 항목 <strong>4종 → 0종</strong>으로 전 항목 동기화를 달성하고, 목 꺾임과 클라이언트 입력 위변조·오매핑 버그를 근본 제거했습니다.</p>
+              </li>
+            </ol>
+
+            <!-- Diagram 4C: Server Authority & Sync Split (AI 과밀 카드 17p 대체) -->
+            <figure class="diagram-figure">
+              <svg role="img" viewBox="0 0 1000 190" aria-labelledby="diag-to-sync-title">
+                <title id="diag-to-sync-title">The Operate 멀티플레이 동기화 채널 분리 및 서버 권한 확정 구조</title>
+                <defs>
+                  <marker id="sync-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>
+                  </marker>
+                </defs>
+
+                <!-- Left: Sync Channels -->
+                <rect x="16" y="16" width="464" height="158" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+                <rect x="16" y="16" width="464" height="34" rx="8" fill="#1e3a8a"/>
+                <text x="248" y="38" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">동기화 채널 역할 분리 (4종 누락 해소)</text>
+
+                <rect x="34" y="64" width="206" height="94" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="137" y="88" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">지속 상태 (PlayerState)</text>
+                <text x="137" y="112" text-anchor="middle" fill="#334155" font-size="12.5">외형 · 3D 닉네임 HUD</text>
+                <text x="137" y="134" text-anchor="middle" fill="#047857" font-size="12.5" font-weight="700">OnRep + 위젯 재시도 타이머</text>
+
+                <rect x="256" y="64" width="206" height="94" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <text x="359" y="88" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">실시간·일회성 연출</text>
+                <text x="359" y="112" text-anchor="middle" fill="#334155" font-size="12.5">이모트 → Multicast RPC</text>
+                <text x="359" y="134" text-anchor="middle" fill="#334155" font-size="12.5">시선 → Roll/Yaw 정규화 복제</text>
+
+                <!-- Right: Server Authority -->
+                <rect x="520" y="16" width="464" height="158" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.8"/>
+                <rect x="520" y="16" width="464" height="34" rx="8" fill="#047857"/>
+                <text x="752" y="38" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">서버 권한 제출자 확정 및 정답 검증</text>
+
+                <rect x="538" y="72" width="166" height="76" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+                <text x="621" y="102" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="700">클라이언트 제출</text>
+                <text x="621" y="126" text-anchor="middle" fill="#334155" font-size="12">입력 인덱스 신뢰 배제</text>
+
+                <line x1="704" y1="110" x2="734" y2="110" stroke="#1d4ed8" stroke-width="2" marker-end="url(#sync-arrow)"/>
+
+                <rect x="740" y="72" width="226" height="76" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="853" y="100" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700">서버 재확정 · 판정</text>
+                <text x="853" y="122" text-anchor="middle" fill="#334155" font-size="12">Controller 기준 PlayerIndex 덮어쓰기</text>
+                <text x="853" y="139" text-anchor="middle" fill="#334155" font-size="12">+ 공개 카드 슬롯 비교 제외</text>
+              </svg>
+              <figcaption>지속 상태/일회성 연출 채널 분리 및 서버 권한 기반 제출자 식별 무결성 확보 구조</figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <aside class="retro-card" aria-label="The Operate 프로젝트 회고">
+          <div class="sub-heading sub-heading-plain">
+            <span class="step-badge retro">RETROSPECTIVE</span>
+            <h3>프로젝트 회고 (The Operate)</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>비동기 순서 보장:</strong> 네트워크 환경에서 비동기 세션 작업은 임의의 지연 시간이 아니라 완료 콜백과 상태 머신으로 실행 순서를 강제하는 구조로 정립했습니다.</li>
+            <li><strong>서버 권한 원칙 체화:</strong> 클라이언트가 보낸 식별자를 신뢰하지 않고 서버가 보유한 컨트롤러 정보로 재확정함으로써 판정 무결성과 네트워크 보안 기준을 확립했습니다.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 03. PARCEL KNIGHT                                                -->
+    <!-- ================================================================ -->
+    <section id="parcel-knight" class="section section-alt section-project" tabindex="-1">
+      <div class="container">
+        <div class="project-hero-grid">
+          <div>
+            <p class="eyebrow">Project 03</p>
+            <h2>Parcel Knight — 멀티플레이어 협동 물리 배송 액션 게임</h2>
+            <p class="lead">
+              Steam 리슨 서버에서 플레이어가 택배 상자를 운반·투척해 목표 구역에 배송하는 협동 물리 액션 게임입니다.
+              Lyra 스타일 컴포넌트 책임 분리(SRP), 서버 권한 단일화, 클라이언트 물리 리플리케이션, 3D 체력 UI 벽 가림 오클루전을 구현했습니다.
+            </p>
+
+            <dl class="meta-bar">
+              <div class="meta-item">
+                <dt>기간 / 인원</dt>
+                <dd>2026.07 (1개월 · 5인 팀)</dd>
+              </div>
+              <div class="meta-item">
+                <dt>개발 환경</dt>
+                <dd>UE 5.5 · C++ · Steam OSS · Gameplay Tags · UMG</dd>
+              </div>
+              <div class="meta-item">
+                <dt>담당 영역</dt>
+                <dd>물리 상자·스포너·배송 판정 · SRP 설계 · 3D UI/스킨 동기화</dd>
+              </div>
+            </dl>
+
+            <div class="action-row">
+              <a class="btn btn-primary" href="https://github.com/NBcampUnrealTrack/9th-Team9-CH3-Project" target="_blank" rel="noopener noreferrer" aria-label="Parcel Knight GitHub 저장소">GitHub 저장소</a>
+              <a class="btn" href="https://www.youtube.com/watch?v=A5hnTB9aoWU" target="_blank" rel="noopener noreferrer" aria-label="Parcel Knight YouTube 시연 영상">YouTube 시연 영상</a>
+            </div>
+          </div>
+
+          <div class="media-box">
+            <div class="video-embed">
+              <img src="assets/parcel-knight-hero.jpg" alt="Parcel Knight 멀티플레이 협동 배송 게임 대표 이미지" width="1280" height="720" loading="lazy">
+              <button
+                type="button"
+                class="video-play-btn"
+                data-youtube-id="A5hnTB9aoWU"
+                data-video-title="Parcel Knight 실제 시연 영상 (YouTube)"
+                aria-label="Parcel Knight 시연 영상 재생 (YouTube)">
+                <span class="play-badge" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="play-label">시연 영상 재생 (YouTube)</span>
+              </button>
+            </div>
+            <div class="media-caption">
+              <span>Parcel Knight 물리 운반·투척·배송 멀티플레이 시연 영상</span>
+              <a href="https://www.youtube.com/watch?v=A5hnTB9aoWU" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=A5hnTB9aoWU</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-1. SRP 서비스 아키텍처 (원본 22p 깔끔하게 리메이크) -->
+        <div class="sub-block">
+          <div class="sub-heading">
+            <span class="step-badge">ARCHITECTURE</span>
+            <h3>SRP 컴포넌트 분리 및 서버 권한 아키텍처</h3>
+          </div>
+          <figure class="diagram-figure">
+            <svg role="img" viewBox="0 0 1000 310" aria-labelledby="diag-parcel-arch-title">
+              <title id="diag-parcel-arch-title">Parcel Knight 컴포넌트 책임 분리 및 서버 권한 구조도</title>
+              <defs>
+                <marker id="parcel-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+                </marker>
+              </defs>
+
+              <!-- Row 1 -->
+              <rect x="24" y="24" width="276" height="106" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="42" y="48" fill="#1e3a8a" font-size="13" font-family="Consolas, monospace" font-weight="700">AParcelGameMode (Server)</text>
+              <text x="42" y="74" fill="#0f172a" font-size="15.5" font-weight="700">게임 규칙 · 단일 권한 진입점</text>
+              <text x="42" y="99" fill="#334155" font-size="13">스폰 타이머(5s) · 점수/감점 통합</text>
+
+              <rect x="362" y="24" width="276" height="106" rx="8" fill="#1e3a8a"/>
+              <text x="380" y="48" fill="#93c5fd" font-size="13" font-family="Consolas, monospace" font-weight="700">ADeliveryBox + UCarryComponent</text>
+              <text x="380" y="74" fill="#ffffff" font-size="15.5" font-weight="700">상자 상태 · 배달 구역 (담당)</text>
+              <text x="380" y="99" fill="#e2e8f0" font-size="13">Box.State.* · OnRep 물리/콜리전</text>
+
+              <rect x="700" y="24" width="276" height="106" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <text x="718" y="48" fill="#475569" font-size="13" font-family="Consolas, monospace" font-weight="700">UDFKnockbackComponent</text>
+              <text x="718" y="74" fill="#0f172a" font-size="15.5" font-weight="700">전투 상태 효과 · 함정</text>
+              <text x="718" y="99" fill="#334155" font-size="13">넉백·래그돌·함정 강제 드롭 연동</text>
+
+              <!-- Row 2 -->
+              <rect x="24" y="182" width="276" height="106" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <text x="42" y="206" fill="#475569" font-size="13" font-family="Consolas, monospace" font-weight="700">UParcelHUDWidget / 3D UI</text>
+              <text x="42" y="232" fill="#0f172a" font-size="15.5" font-weight="700">UI · 3D 체력 오클루전</text>
+              <text x="42" y="257" fill="#334155" font-size="13">20m 제한 · LineTrace 벽 가림 처리</text>
+
+              <rect x="362" y="182" width="276" height="106" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="380" y="206" fill="#1e3a8a" font-size="13" font-family="Consolas, monospace" font-weight="700">UCharacterCarryComponent</text>
+              <text x="380" y="232" fill="#0f172a" font-size="15.5" font-weight="700">캐릭터 운반 행동 분리 (SRP)</text>
+              <text x="380" y="257" fill="#334155" font-size="13">Pickup · Drop · Throw · ForceDrop</text>
+
+              <rect x="700" y="182" width="276" height="106" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <text x="718" y="206" fill="#475569" font-size="13" font-family="Consolas, monospace" font-weight="700">DataTable (CachedBoxData)</text>
+              <text x="718" y="232" fill="#0f172a" font-size="15.5" font-weight="700">데이터 주도 스폰·스킨 8종</text>
+              <text x="718" y="257" fill="#334155" font-size="13">TSoftObjectPtr 지연 로딩 · OnRep</text>
+
+              <!-- Arrows -->
+              <line x1="362" y1="77" x2="308" y2="77" stroke="#334155" stroke-width="2" marker-end="url(#parcel-arrow)"/>
+              <text x="331" y="67" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">배송 판정</text>
+
+              <line x1="638" y1="77" x2="692" y2="77" stroke="#334155" stroke-width="2" marker-end="url(#parcel-arrow)"/>
+              <text x="669" y="67" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">피해·넉백</text>
+
+              <line x1="500" y1="182" x2="500" y2="138" stroke="#334155" stroke-width="2" marker-end="url(#parcel-arrow)"/>
+              <text x="510" y="164" fill="#334155" font-size="12" font-weight="700">행동↔상태 분리</text>
+
+              <line x1="162" y1="182" x2="162" y2="138" stroke="#334155" stroke-width="2" marker-end="url(#parcel-arrow)"/>
+              <text x="172" y="164" fill="#334155" font-size="12" font-weight="700">점수 조회</text>
+
+              <line x1="700" y1="235" x2="646" y2="235" stroke="#334155" stroke-width="2" marker-end="url(#parcel-arrow)"/>
+              <text x="669" y="225" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">스킨/속성</text>
+            </svg>
+            <div class="diagram-legend" aria-label="Parcel Knight 담당 범례">
+              <span class="legend-item"><span class="legend-swatch owned" aria-hidden="true"></span>직접 구현</span>
+              <span class="legend-item"><span class="legend-swatch partial" aria-hidden="true"></span>일부 구현 (협업)</span>
+              <span class="legend-item"><span class="legend-swatch team" aria-hidden="true"></span>팀원 구현</span>
+            </div>
+            <figcaption>Parcel Knight SRP 컴포넌트 분리 및 서버 권한 단일화 구조도</figcaption>
+          </figure>
+        </div>
+
+        <!-- 3-2. 트러블슈팅 -->
+        <div id="parcel-ts" class="sub-block">
+          <div class="sub-heading">
+            <span class="step-badge ts">TROUBLESHOOTING</span>
+            <h3>물리 동기화·서버 권한 트러블슈팅 (4단계 절차)</h3>
+          </div>
+
+          <article class="ts-card">
+            <div class="ts-header">
+              <div>
+                <h4>트러블슈팅 1. 스폰·점수 중복 및 투척 다중 피격·클라이언트 물리 떨림 해소</h4>
+                <p>컴포넌트 책임 분리(SRP)와 서버 <code>GameMode</code> 단일 진입점 통합</p>
+              </div>
+              <span class="result-pill">중복 0건 · 다중 피격 3~4회 → 1회</span>
+            </div>
+
+            <ol class="steps-4" role="list">
+              <li class="step-card">
+                <span class="step-num">STEP 1 · 현상 식별</span>
+                <p>멀티플레이 시작 시 상자가 중복 생성되고 점수가 중복 가산되며, 투척 직후 발밑 걸림·단일 투척당 프레임당 3~4회 다중 피격·클라이언트 손 부착 물리 떨림이 발생했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 2 · 원인 검증</span>
+                <p>블루프린트와 액터별 분산 타이머, 비권한 점수 처리, 투척 직후 콜리전 즉시 활성화, 그리고 클라이언트 <code>OnRep</code> 시점의 루트 물리 미비활성화가 각각 원인임을 재현 테스트로 규명했습니다.</p>
+              </li>
+              <li class="step-card">
+                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
+                <p>운반 행동(<code>UCharacterCarryComponent</code>)과 들림 상태(<code>UCarryComponent</code>)를 분리하고 스폰·점수를 서버 <code>GameMode</code>로 단일화했습니다. 투척 직후 <code>0.5s</code> 캐릭터-상자 충돌 무시·<code>0.3s</code> 피격 쿨타임·<code>OnRep_CarriedBox</code> 물리/콜리전 해제를 적용하고, 운반 중 배송 구역 진입 시 <code>Drop → ProcessDelivery</code> 경로를 연결했습니다.</p>
+              </li>
+              <li class="step-card step-result">
+                <span class="step-num">STEP 4 · 전후 정량 검증</span>
+                <p>중복 스폰·중복 점수 가산 <strong>0건</strong>, 발밑 걸림 및 물리 떨림 제거, 단일 투척 다중 피격 오판정을 <strong>프레임당 3~4회 → 1회</strong>로 정상화했습니다. 또한 DataTable(<code>TSoftObjectPtr</code>) 스킨 8종 동기화와 20m <code>LineTrace</code> 벽 가림 3D UI 오클루전을 완료했습니다.</p>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <aside class="retro-card" aria-label="Parcel Knight 프로젝트 회고">
+          <div class="sub-heading sub-heading-plain">
+            <span class="step-badge retro">RETROSPECTIVE</span>
+            <h3>프로젝트 회고 (Parcel Knight)</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>상태 복제와 물리 일관성:</strong> 리플리케이션된 운반 상태는 변수 복제만으로 끝나지 않고 <code>OnRep</code>에서 모든 클라이언트의 물리·콜리전 상태까지 일관되게 전환하는 기준을 확립했습니다.</li>
+            <li><strong>확장성과 런타임 비용 균형:</strong> 반복 스폰 경로의 데이터 테이블 탐색을 초기 캐시(<code>CachedBoxData</code>)로 전환해 데이터 주도 확장성과 런타임 성능을 동시에 확보했습니다.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 04. ADDITIONAL EXPERIENCE (C++ 콘솔 & 학부 Node.js/REST/AI)        -->
+    <!-- ================================================================ -->
+    <section id="additional" class="section" tabindex="-1">
+      <div class="container">
+        <p class="eyebrow">Additional Engineering Experience</p>
+        <h2>04. 추가 개발 경험 (C++ 객체지향 · 백엔드 API &amp; AI 연동)</h2>
+        <p class="lead">
+          C++ 객체지향 설계 역량과 더불어, 학부 졸업작품에서 직접 구현한 Node.js 백엔드·REST API·TensorFlow AI 모델 연동 경험은 모바일·라이브 게임의 서버 통신 및 AI 기능 협업에 실질적인 기반이 되고 있습니다.
+        </p>
+
+        <div class="grid-2 sub-block">
+          <article class="card">
+            <p class="eyebrow">C++ Console RPG · 2026.05 (5인 팀)</p>
+            <h3>Calamity — 다형성·팩토리 패턴 기반 4슬롯 세이브/로드</h3>
+            <ul class="clean-list">
+              <li><strong>설계 개선:</strong> <code>Monster</code> 순수 가상 함수(다형성)로 몬스터 <strong>1종 → 4종</strong> 고유 패턴을 확장하고, 3개 모듈에 산재한 업적 판정을 <code>AchievementManager</code> 단일 진입점으로 캡슐화했습니다.</li>
+              <li><strong>직렬화 안정화:</strong> <code>ifstream &gt;&gt;</code> 공백 토큰 분리로 <code>'HP 포션'</code> 등 공백 포함 키가 깨지는 원인을 규명하고, 공백 치환 인코딩·<code>size prefix</code>·팩토리 패턴 복원 기반 4슬롯 세이브/로드를 구현해 <strong>역직렬화 파싱 실패 0건</strong>을 달성했습니다.</li>
+            </ul>
+            <div class="action-row">
+              <a class="btn" href="https://github.com/jaegwanan/TeamProject-Text-Console-RPG" target="_blank" rel="noopener noreferrer" aria-label="Calamity GitHub 저장소">GitHub 저장소</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="eyebrow">대구한의대학교 스마트IT학과 졸업작품 · 단독 구현</p>
+            <h3>SkinGenius — Node.js REST API &amp; TensorFlow 이미지 분류</h3>
+            <ul class="clean-list">
+              <li><strong>백엔드 API (게임 서버 연계):</strong> <strong>Node.js(Express)</strong> 기반 <strong>REST API</strong>(이메일 인증·bcrypt 암호화·설문 저장/조회·가중치 스코어링 Top-5 추천)를 직접 설계해 모바일·라이브 게임의 서버 API 통신 구조를 체득했습니다.</li>
+              <li><strong>AI 모델 연동:</strong> <strong>TensorFlow/Keras</strong> MobileNetV2 전이 학습으로 3종 이미지 분류 모델(<code>SavedModel</code>)을 추출하고 서비스 파이프라인에 end-to-end로 연동했습니다.</li>
+            </ul>
+            <div class="action-row">
+              <a class="btn" href="https://github.com/gyeongsookim/ai-cosmetic-recommender" target="_blank" rel="noopener noreferrer" aria-label="SkinGenius GitHub 저장소">GitHub 저장소</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================ -->
+  <!-- SUMMARY & THANK YOU                                              -->
+  <!-- ================================================================ -->
+  <footer id="summary" class="site-footer" tabindex="-1">
+    <div class="container">
+      <p class="eyebrow eyebrow-light">Summary</p>
+      <h2>감사합니다</h2>
+      <p>
+        Project Knight의 실측 기반 컷신 최적화(36.7 → 59.5 FPS) 및 3단계 보스 락온·처형 카메라 설계,
+        The Operate의 Steam 비동기 세션 상태 머신 및 서버 권한 판정,
+        Parcel Knight의 SRP 컴포넌트 분리와 물리 리플리케이션까지 —
+        문제를 수치로 검증하고 구조적으로 해결하는 게임 클라이언트 개발자 김경수입니다.
+      </p>
+      <ul class="footer-links" role="list">
+        <li><a href="tel:010-4930-7726">010-4930-7726</a></li>
+        <li><a href="mailto:daesin1021@kakao.com">daesin1021@kakao.com</a></li>
+        <li><a href="https://github.com/gyeongsookim" target="_blank" rel="noopener noreferrer">github.com/gyeongsookim</a></li>
+        <li><a href="https://zinsoo11.tistory.com/" target="_blank" rel="noopener noreferrer">zinsoo11.tistory.com</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

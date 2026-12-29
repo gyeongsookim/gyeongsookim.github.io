@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>김경수 | Unreal Engine 5 · C++ 게임 클라이언트 포트폴리오</title>
-  <meta name="description" content="수치 실측 프로파일링과 상태 흐름 아키텍처로 전투·카메라·멀티플레이 문제를 해결하는 Unreal Engine 5 / C++ 게임 클라이언트 개발자 김경수의 포트폴리오입니다.">
+  <meta name="description" content="프로파일링 수치와 상태 구조로 전투·카메라·멀티플레이 문제를 해결하는 Unreal Engine 5 · C++ 게임 클라이언트 개발자 김경수의 포트폴리오입니다.">
   <link rel="canonical" href="https://gyeongsookim.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
@@ -46,10 +46,10 @@
     <section id="overview" class="section section-hero" tabindex="-1">
       <div class="container">
         <p class="eyebrow">Game Client Programmer Portfolio</p>
-        <h1>수치 실측과 상태 흐름으로 문제를 끝까지 해결하는<br>Unreal Engine C++ 클라이언트 개발자 김경수</h1>
+        <h1>원인을 수치로 확인하고 구조로 고치는<br>Unreal Engine C++ 클라이언트 개발자 김경수</h1>
         <p class="lead">
-          성능 저하와 전투·카메라·네트워크 오류를 추측으로 덮지 않고,
-          <strong>프로파일링 계측 → 원인 검증 → 대안 테스트 → 수치·자동화 회귀 검증</strong> 절차로 구조적 해결책을 구축합니다.
+          프레임 드랍과 전투·카메라·네트워크 버그를 감으로 넘기지 않습니다.
+          <strong>재현 조건 고정, 프로파일러 원인 확인, 대안 비교 테스트, 자동화 회귀 검증</strong> 순서로 같은 문제가 다시 나오지 않게 고칩니다.
         </p>
 
         <div class="action-row">
@@ -160,7 +160,7 @@
             <text x="806" y="246" fill="#334155" font-size="13">• TensorFlow 이미지 분류 연동</text>
             <text x="806" y="274" fill="#1d4ed8" font-size="13.5" font-weight="700">게임 서버·AI 협업 기반</text>
           </svg>
-          <figcaption>전체 프로젝트 구성도 — 실전 팀 프로젝트 3종(Unreal Engine 5)과 C++·백엔드/AI 기반 경험 2종의 핵심 담당 영역 및 정량 성과 요약</figcaption>
+          <figcaption>전체 프로젝트 구성도 : 팀 프로젝트 3종(Unreal Engine 5)과 C++·백엔드/AI 경험 2종의 담당 영역 및 주요 성과</figcaption>
         </figure>
       </div>
     </section>
@@ -173,10 +173,10 @@
         <div class="project-hero-grid">
           <div>
             <p class="eyebrow">Project 01</p>
-            <h2>Project Knight — 거대 보스전 3인칭 액션 RPG</h2>
+            <h2>Project Knight : 거대 보스전 3인칭 액션 RPG</h2>
             <p class="lead">
-              대검을 든 프로토타입 메카로 거대 괴수 3종(잔열·잔향·흑관)을 공략하는 3인칭 보스전 액션 RPG입니다.
-              전투 타격감·그로기 예측 슬로·3단계 보스 락온·5컷 시네마틱 처형 카메라·컷신 프레임 최적화·커스텀 애님 노드 파이프라인을 주도적으로 설계하고 구현했습니다.
+              대검을 든 프로토타입 메카로 거대 괴수 3종(잔열·잔향·흑관)을 상대하는 3인칭 보스전 액션 RPG입니다.
+              GAS 전투 타격감과 그로기 예측 슬로, 3단계 보스 락온·5컷 시네마틱 처형 카메라, 컷신 프레임 최적화, 커스텀 애님 노드·에디터 보정 파이프라인을 맡아 설계하고 구현했습니다.
             </p>
 
             <dl class="meta-bar">
@@ -190,7 +190,7 @@
               </div>
               <div class="meta-item">
                 <dt>담당 영역</dt>
-                <dd>GAS 전투·카메라 시스템·커스텀 애님 노드·컷신 최적화</dd>
+                <dd>GAS 전투 · 카메라 시스템 · 애님 보정 툴 파이프라인 · 컷신 최적화</dd>
               </div>
             </dl>
 
@@ -230,8 +230,8 @@
             <h3>시스템 아키텍처 (모듈 책임 및 인터페이스 흐름)</h3>
           </div>
           <p>
-            전투 규칙(GAS), 카메라 모드 스택, 커스텀 애님 노드를 독립 모듈로 분리해 구현하고,
-            팀원이 담당한 보스 AI(StateTree) 및 HUD(CommonUI/MVVM)와는 이벤트·인터페이스 경계로 결합도를 통제했습니다.
+            전투 규칙(GAS), 카메라 모드 스택, 커스텀 애님 노드를 독립 모듈로 나누고,
+            팀원이 맡은 보스 AI(StateTree)와 HUD(CommonUI/MVVM)와는 이벤트·인터페이스로만 연결해 서로 수정할 때 충돌이 나지 않게 잡았습니다.
           </p>
 
           <figure class="diagram-figure">
@@ -305,7 +305,7 @@
               <span class="legend-item"><span class="legend-swatch partial" aria-hidden="true"></span>일부 구현 (협업)</span>
               <span class="legend-item"><span class="legend-swatch team" aria-hidden="true"></span>팀원 구현 (인터페이스 연동)</span>
             </div>
-            <figcaption>Project Knight 클라이언트 서비스 구조도 — 구현 책임을 명확히 분리하고 이벤트·태그 경계로 연동</figcaption>
+            <figcaption>Project Knight 클라이언트 구조도 : 모듈별 담당 범위를 나누고 이벤트·태그 경계로 연동</figcaption>
           </figure>
         </div>
 
@@ -321,9 +321,9 @@
             <div>
               <h4>기능 1. 거대 보스전 3단계 가림 대응 및 공중 락온 카메라</h4>
               <ul class="clean-list">
-                <li><strong>문제 인식 및 목표:</strong> 초근접 보스전과 좁은 통로에서 벽 뚫림·모서리 펌핑이 발생하고, 고고도 비행 보스 락온 시 1프레임 180° 급회전(짐벌 튐)이 일어나는 현상을 감지해 시인성과 조작 안정성을 확보했습니다.</li>
-                <li><strong>설계 및 구현:</strong> Strategy/Stack 패턴(<code>UknightCameraMode_LockOn</code>)과 Modifier 파이프라인으로 지형 충돌(<code>AknightCameraVolume</code> 1초 캐시·<code>RecoveryHoldTime 0.14s</code>)과 보스 실루엣·디더 마스크를 3단계로 계층화했습니다. 공중 락온에는 고도 비례 암(<code>+170cm</code>, 상한 <code>900cm</code>)·FOV(<code>+9°</code>)·<code>MaxYawSpeed(320°/s)</code> 지수 보간·머리 위 감쇠(<code>140cm</code>)를 적용했습니다.</li>
-                <li><strong>정량 검증 결과:</strong> <code>L_Raid03</code> 진입 통로 가림 <strong>38% → 0%</strong> 실측, 카메라·캐릭터 자동화 테스트 <strong>5종 전원 통과(에러·경고 0건)</strong>.</li>
+                <li><strong>문제 인식 및 목표:</strong> 초근접 보스전과 좁은 통로에서 벽 뚫림과 모서리 펌핑이 생기고, 고고도 비행 보스 락온 시 1프레임 만에 180° 급회전(짐벌 튐)이 일어나는 문제를 고쳐 시야와 조작감을 안정화했습니다.</li>
+                <li><strong>설계 및 구현:</strong> Strategy/Stack 패턴(<code>UknightCameraMode_LockOn</code>)과 Modifier 파이프라인으로 지형 충돌(<code>AknightCameraVolume</code> 1초 캐시·<code>RecoveryHoldTime 0.14s</code>)과 보스 실루엣·디더 마스크를 3단계로 나눴습니다. 공중 락온에는 고도 비례 암(<code>+170cm</code>, 상한 <code>900cm</code>)·FOV(<code>+9°</code>)·<code>MaxYawSpeed(320°/s)</code> 지수 보간·머리 위 감쇠(<code>140cm</code>)를 적용했습니다.</li>
+                <li><strong>검증 결과:</strong> <code>L_Raid03</code> 진입 통로 가림 <strong>38% → 0%</strong> 실측, 카메라·캐릭터 자동화 테스트 <strong>5종 전원 통과(에러·경고 0건)</strong>.</li>
               </ul>
             </div>
             <div>
@@ -351,7 +351,7 @@
                   <text x="28" y="205" fill="#047857" font-size="14" font-weight="700">3단계 · 고고도 공중 락온 감쇠</text>
                   <text x="28" y="227" fill="#334155" font-size="13">암 +170cm · FOV +9° · Yaw 320°/s 상한 · 머리 위 140cm 감쇠</text>
                 </svg>
-                <figcaption>3단계 가림 계층화 흐름 (실제 플레이 클립 삽입 가능 영역)</figcaption>
+                <figcaption>3단계 가림 계층화 및 고고도 공중 락온 감쇠 구조</figcaption>
               </figure>
             </div>
           </article>
@@ -466,24 +466,24 @@
 
             <ol class="steps-4" role="list">
               <li class="step-card">
-                <span class="step-num">STEP 1 · 현상 식별</span>
-                <p>20~35m 와이드 샷 보스 처치 컷신에서 플레이어 시점으로 복귀(<code>Return</code>)하는 구간마다 최저 <strong>36.7 FPS</strong>(최대 프레임 타임 27.3ms)까지 급락하는 끊김 현상을 발견했습니다.</p>
+                <span class="step-num">STEP 1 · 현상 확인</span>
+                <p>20~35m 와이드 샷 보스 처치 컷신이 끝난 뒤 플레이어 시점으로 돌아오는 구간(<code>Return</code>)마다 최저 <strong>36.7 FPS</strong>(최대 프레임 타임 27.3ms)까지 떨어지며 화면이 끊겼습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 2 · 원인 검증</span>
-                <p>이펙트 과다로 단정하지 않고 <code>csvprofile</code>과 <code>r.GPUCsvStatsEnabled=1</code>(44개 GPU 패스)로 분리 계측했습니다. ① <strong>56.4m/s 고속 블렌드</strong>에 의한 60,476개 동적 인스턴스 컬링(최대 31.3ms)·VSM 그림자(7.27ms, 드로우콜 243)·Lumen 캐시 연쇄 무효화, ② 매 프레임 <strong>Filmback 리사이즈</strong>에 의한 렌더타깃 재할당(7.54ms), ③ 착지 <code>LoadSynchronous()</code> 히치, ④ 처형 컷 날개 막 매 틱 힙 할당이 복합 원인임을 확신했습니다.</p>
+                <span class="step-num">STEP 2 · 원인 계측</span>
+                <p>이펙트 과다로 단정하지 않고 <code>csvprofile</code>과 <code>r.GPUCsvStatsEnabled=1</code>(44개 GPU 패스)로 원인을 나눠 측정했습니다. ① <strong>56.4m/s 고속 블렌드</strong>로 인한 60,476개 동적 인스턴스 컬링(최대 31.3ms)·VSM 그림자(7.27ms, 드로우콜 243)·Lumen 캐시 동시 무효화, ② 매 프레임 <strong>Filmback 리사이즈</strong>로 인한 렌더타깃 재할당(7.54ms), ③ 착지 <code>LoadSynchronous()</code> 히치, ④ 처형 컷 날개 막 매 틱 힙 할당이 겹친 상태였습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
+                <span class="step-num">STEP 3 · 실패한 시도와 채택한 해결책</span>
                 <p>
-                  <strong>Case A (레터박스):</strong> Filmback 종횡비 조절 유지 시 매 프레임 <code>ConstrainedViewRect</code> 재할당이 지속됨 → <code>bConstrainAspectRatio=false</code>로 해상도를 고정하고 경량 Slate <code>SLeafWidget(ZOrder 900)</code> 검은 바 2개로 전환해 HUD(1000) 가독성까지 함께 확보.<br>
-                  <strong>Case B (복귀 방식):</strong> 원거리 블렌드 속도 완화 시에도 VSM/가시성 캐시 스톨 잔존 → <strong>6m 임계값 분기</strong>(6m 이하 블렌드 / 6m 초과 <code>SetViewTarget + SetGameCameraCutThisFrame()</code> 컷 복귀)로 캐시 무효화 제거.<br>
-                  <strong>Case C (CPU/로딩):</strong> <code>Start()</code> 비동기 프리로드, <code>GetBodyCenter()</code> 프레임 캐싱, <code>TInlineAllocator</code> + AABB 빠른 거절 + Branch-and-Bound 가지치기(39→3샘플) 적용.
+                  <strong>Case A (레터박스):</strong> Filmback 종횡비 조절을 유지하면 매 프레임 <code>ConstrainedViewRect</code> 재할당이 계속 발생해 실패 → <code>bConstrainAspectRatio=false</code>로 해상도를 고정하고 경량 Slate <code>SLeafWidget(ZOrder 900)</code> 검은 바 2개로 분리해 HUD(1000) 가독성까지 같이 지켰습니다.<br>
+                  <strong>Case B (복귀 방식):</strong> 원거리 블렌드 속도만 늦춰 보았지만 VSM·가시성 캐시 스톨이 남아 실패 → <strong>6m 임계값 분기</strong>(6m 이하 블렌드 / 6m 초과 <code>SetViewTarget + SetGameCameraCutThisFrame()</code> 컷 복귀)로 캐시 무효화를 없앴습니다.<br>
+                  <strong>Case C (CPU/로딩):</strong> <code>Start()</code> 비동기 프리로드, <code>GetBodyCenter()</code> 프레임 캐싱, <code>TInlineAllocator</code> + AABB 빠른 거절 + Branch-and-Bound 가지치기(39→3샘플)를 적용했습니다.
                 </p>
               </li>
               <li class="step-card step-result">
-                <span class="step-num">STEP 4 · 전후 정량 검증</span>
-                <p>동일 <code>L_Raid01</code> PIE 재측정 기준 <code>Return</code> 최저 <strong>36.7 → 59.5 FPS</strong>, <code>DrawSceneCommand_StartDelay</code> <strong>22.6 → 0.1ms(-99.6%)</strong>, <code>Visibility Wait</code> <strong>18.8 → 6.9ms(-63%)</strong>, 19ms 초과 스파이크 <strong>17 → 1프레임(-94%)</strong>으로 안정화했습니다.</p>
+                <span class="step-num">STEP 4 · 전후 실측 결과</span>
+                <p>동일 <code>L_Raid01</code> PIE 재측정 기준 <code>Return</code> 최저 <strong>36.7 → 59.5 FPS</strong>, <code>DrawSceneCommand_StartDelay</code> <strong>22.6 → 0.1ms(-99.6%)</strong>, <code>Visibility Wait</code> <strong>18.8 → 6.9ms(-63%)</strong>, 19ms 초과 스파이크 <strong>17 → 1프레임(-94%)</strong>으로 개선했습니다.</p>
               </li>
             </ol>
 
@@ -597,61 +597,52 @@
               </table>
             </div>
 
-            <!-- [영상 교체 영역] 전·중·후 비교 영상 슬롯 -->
-            <div class="clip-slot">
-              <p class="clip-slot-title">단계별 검증 미디어 구성 (전·중·후 비교 클립 연동 가이드)</p>
-              <ol class="clip-steps" role="list">
-                <li><strong>1. 문제 재현 (Before)</strong><code>L_Raid01</code> Return 구간 36.7 FPS 프레임 드랍 구간 녹화</li>
-                <li><strong>2. 원인 계측 (Profiling)</strong><code>csvprofile</code> + GPU CSV 44패스(ShadowDepths/Visibility) 계측</li>
-                <li><strong>3. 개선 검증 (After)</strong>Slate 레터박스 + 6m 컷 복귀 적용 후 59.5 FPS 유지 구간 녹화</li>
-              </ol>
-            </div>
           </article>
 
           <!-- TS 2: Data-Driven Combat Feedback & Custom Anim Node Pipeline -->
           <article class="ts-card">
             <div class="ts-header">
               <div>
-                <h4>트러블슈팅 2. 데이터 주도 전투 피드백 분리 &amp; 657개 애니메이션 일괄 보정 파이프라인</h4>
-                <p>접근성 설정 충돌 해소 및 대규모 리타겟 오차 자동 보정 아키텍처</p>
+                <h4>트러블슈팅 2. 전투 피드백 데이터 분리 &amp; 657개 애니메이션 에디터 보정 툴 파이프라인</h4>
+                <p>접근성 옵션 충돌 해소 및 Editor Python · 커스텀 AnimGraph 노드 기반 일괄 보정</p>
               </div>
               <span class="result-pill">백화 19.6→3.0% · 가드 각도 37~40°→8°</span>
             </div>
 
             <ol class="steps-4" role="list">
               <li class="step-card">
-                <span class="step-num">STEP 1 · 현상 식별</span>
-                <p>유저 테스트에서 화면 흔들림 0% 설정 시 전투 경고까지 소실되고 퍼펙트 가드 섬광이 과도한 문제, 그리고 리타겟 직후 루트 모션 100배 폭주(1.64m→164m)·손 축 29° 편차·가드 왼팔 4~5cm 뜸 현상을 발견했습니다.</p>
+                <span class="step-num">STEP 1 · 현상 확인</span>
+                <p>유저 테스트에서 화면 흔들림 0% 설정 시 전투 경고까지 사라지고 퍼펙트 가드 섬광이 과한 문제, 그리고 리타겟 직후 루트 모션 100배 폭주(1.64m→164m)·손 축 29° 편차·가드 왼팔 4~5cm 뜸 현상이 나왔습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 2 · 원인 검증</span>
-                <p>프레임 휘도 측정으로 코드 하한이 <code>DA_CameraImpact</code>를 덮어쓰고 모션 자극과 경고가 단일 배율에 묶인 원인을 확인했습니다. 리타겟 오차는 <code>AnimPoseExtensions.get_reference_pose</code>로 UI에 1로 보이던 실제 루트 스케일이 100임을 규명하고, PIE에서 3cm 간격으로 팔-칼날 편차를 실측했습니다.</p>
+                <span class="step-num">STEP 2 · 원인 계측</span>
+                <p>프레임 휘도를 측정해 보니 코드 하한이 <code>DA_CameraImpact</code> 값을 덮어쓰고 모션 자극과 경고가 같은 배율에 묶여 있었습니다. 리타겟 오차는 <code>AnimPoseExtensions.get_reference_pose</code>로 UI에는 1로 보이던 실제 루트 스케일이 100임을 확인했고, PIE에서 3cm 간격으로 팔-칼날 편차를 쟀습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
+                <span class="step-num">STEP 3 · 실패한 시도와 채택한 해결책</span>
                 <p>
-                  <strong>전투 피드백:</strong> 코드 하한·3중 셰이크를 제거하고 비모션 경고(<code>HoldStatusEdge</code>)를 모션 자극(색수차·비네트·공격 킥)과 분리했으며, 그로기 안전 제한을 <code>판정 끝 + 0.1s</code>로 연장했습니다.<br>
-                  <strong>애니메이션:</strong> 657개 시퀀스 개별 수작업 보정 대신 수정 스켈레톤 자동 리타겟 + 커스텀 AnimGraph 노드(<code>FAnimNode_knightHandGripFix</code>·<code>MassLag</code>) + 장갑/칼날 두께 데이터화를 적용하고, CVar 토글(0/1)로 전후 체감을 즉시 비교 검증했습니다.
+                  <strong>전투 피드백:</strong> 코드 하한·3중 셰이크를 없애고 비모션 경고(<code>HoldStatusEdge</code>)를 모션 자극(색수차·비네트·공격 킥)과 분리했으며, 그로기 안전 제한을 <code>판정 끝 + 0.1s</code>로 늘렸습니다.<br>
+                  <strong>애니메이션 툴 파이프라인:</strong> 657개 시퀀스를 손으로 고치면 모션이 늘 때마다 재작업이 반복되므로, 수정 스켈레톤 자동 리타겟 + 커스텀 AnimGraph 노드(<code>FAnimNode_knightHandGripFix</code>·<code>MassLag</code>) + 장갑/칼날 두께 데이터화를 적용하고 CVar 토글(0/1)로 전후를 바로 비교했습니다.
                 </p>
               </li>
               <li class="step-card step-result">
-                <span class="step-num">STEP 4 · 전후 정량 검증</span>
-                <p>퍼펙트 가드 백화 면적 <strong>19.6% → 3.0%</strong>(근접 32.5% → 5.4%), 결과 없는 예측 슬로 <strong>0건</strong>을 달성했습니다. 가드 아래팔-칼날 각도는 <strong>37~40° → 약 8°</strong>, 틈은 <strong>1.3~5.6cm → 0~1.5cm</strong>로 개선해 신규 애니메이션 추가 시 무수작업 보정 파이프라인을 확립했습니다.</p>
+                <span class="step-num">STEP 4 · 전후 실측 결과</span>
+                <p>퍼펙트 가드 백화 면적 <strong>19.6% → 3.0%</strong>(근접 32.5% → 5.4%), 결과 없는 예측 슬로 <strong>0건</strong>을 확인했습니다. 가드 아래팔-칼날 각도는 <strong>37~40° → 약 8°</strong>, 틈은 <strong>1.3~5.6cm → 0~1.5cm</strong>로 줄여 새 애니메이션이 추가돼도 별도 수작업 없이 바로 적용되게 만들었습니다.</p>
               </li>
             </ol>
           </article>
         </div>
 
-        <!-- 1-4. 프로젝트 회고 (본문 내용과 100% 일치) -->
+        <!-- 1-4. 프로젝트 회고 -->
         <aside class="retro-card" aria-label="Project Knight 프로젝트 회고">
           <div class="sub-heading sub-heading-plain">
             <span class="step-badge retro">RETROSPECTIVE</span>
             <h3>프로젝트 회고 (Project Knight)</h3>
           </div>
           <ul class="clean-list">
-            <li><strong>실측 기반 병목 분리:</strong> 컷신 프레임 드랍의 원인을 직관으로 추정하지 않고 <code>csvprofile</code>과 44개 GPU 패스로 분리 계측해 렌더타깃 재할당과 고속 블렌드 캐시 무효화를 각각 구조적으로 해결하는 기준을 정립했습니다.</li>
-            <li><strong>데이터 주도 설계와 회귀 고정:</strong> 접근성(흔들림 0%)과 전투 시인성이 충돌하지 않도록 모션 자극과 비모션 경고를 데이터 계층에서 분리하고, 자동화 테스트 5종으로 후속 수정 시 회귀를 차단했습니다.</li>
-            <li><strong>확장 가능한 파이프라인 우선:</strong> 수백 개 에셋의 반복 오차를 수작업으로 덮지 않고 Editor Python 실측과 커스텀 AnimGraph 노드로 일괄 보정함으로써 콘텐츠 확장 비용을 구조적으로 낮췄습니다.</li>
+            <li><strong>추측보다 계측이 먼저:</strong> 컷신 프레임 드랍을 이펙트 탓으로 넘겼다면 원인을 놓쳤을 것입니다. <code>csvprofile</code>과 44개 GPU 패스로 원인을 분리해 보면서, 최적화는 늘 측정부터 시작해야 한다는 걸 몸으로 익혔습니다.</li>
+            <li><strong>데이터 분리와 회귀 테스트:</strong> 흔들림 0% 옵션과 전투 경고가 부딪히지 않게 데이터 계층을 나누고 자동화 테스트 5종을 붙여 두니, 이후 기능을 수정할 때도 기존 동작이 깨지는 걱정이 크게 줄었습니다.</li>
+            <li><strong>반복 수정 대신 툴·노드화:</strong> 657개 에셋 오차를 수작업 대신 Editor Python 계측과 커스텀 AnimGraph 노드로 풀어내면서, 콘텐츠가 늘어나도 유지보수 비용이 커지지 않는 구조의 가치를 실감했습니다.</li>
           </ul>
         </aside>
       </div>
@@ -663,7 +654,7 @@
     <section id="the-operate" class="section section-project" tabindex="-1">
       <div class="container">
         <p class="eyebrow">Project 02</p>
-        <h2>The Operate — 4~6인 멀티플레이어 수학 카드 추리 게임</h2>
+        <h2>The Operate : 4~6인 멀티플레이어 수학 카드 추리 게임</h2>
         <p class="lead">
           수학 연산과 인디언 포커식 심리전을 결합한 3D 멀티플레이 전략 게임입니다.
           Steam OSS 비동기 세션 상태 머신, 3D 닉네임 HUD·외형·시선 추적 멀티플레이 동기화, 서버 권한 정답 판정 보강을 담당했습니다.
@@ -777,10 +768,10 @@
                 <p>반복 퇴장·재참가 시나리오 로그를 추적해 Steam 백엔드의 <code>DestroySession</code> 비동기 파기가 끝나기 전에 <code>CreateSession</code>/<code>JoinSession</code>이 호출되면서 <code>AlreadyInSession</code> 오류가 발생함을 확인했습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
+                <span class="step-num">STEP 3 · 실패한 시도와 채택한 해결책</span>
                 <p>
-                  <strong>Case A (고정 지연 타이머):</strong> 네트워크 지연이 긴 환경에서 파기 완료 전에 타이머가 만료되어 재현 실패.<br>
-                  <strong>Case B (유한 상태 머신 채택):</strong> <code>PendingSessionAction</code> FSM에 후속 요청을 보류하고, <code>OnDestroySessionComplete</code> 콜백 수신 시점에만 생성·참가를 실행(동기 실패 폴백 포함). 전용 키(<code>OPERATOR_APP</code>) 필터링과 초대 델리게이트를 통합했습니다.
+                  <strong>Case A (고정 지연 타이머 · 실패):</strong> 일정 시간 기다린 뒤 호출하는 방식은 네트워크 지연이 길어지면 파기가 끝나기 전에 타이머가 만료되어 오류가 그대로 재발했습니다.<br>
+                  <strong>Case B (유한 상태 머신 · 채택):</strong> <code>PendingSessionAction</code> FSM에 후속 요청을 보류하고, <code>OnDestroySessionComplete</code> 콜백이 도착한 시점에만 생성·참가를 실행(동기 실패 폴백 포함)하게 바꿨습니다. 전용 키(<code>OPERATOR_APP</code>) 필터링과 초대 델리게이트도 함께 정리했습니다.
                 </p>
               </li>
               <li class="step-card step-result">
@@ -848,7 +839,7 @@
                 <text x="907" y="156" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">정상 생성·입장</text>
                 <text x="907" y="178" text-anchor="middle" fill="#a7f3d0" font-size="12.5">충돌 0건 보장</text>
               </svg>
-              <figcaption>비동기 세션 파기 지연 해결 타임라인 — 타이머 대기 대신 완료 콜백 + 상태 머신으로 실행 순서 보장</figcaption>
+              <figcaption>비동기 세션 파기 지연 해결 타임라인 : 타이머 대기 대신 완료 콜백 + 상태 머신으로 실행 순서 보장</figcaption>
             </figure>
           </article>
 
@@ -868,16 +859,16 @@
                 <p>4~6인 멀티플레이 환경에서 커스터마이징 외형·3D 닉네임·시선 추적(Head Look-At)·이모트가 원격 클라이언트에 누락되고, 시선 이동 시 목이 옆으로 꺾이며, 수식 제출 시 제출자 판정이 어긋나는 오류를 발견했습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 2 · 원인 검증</span>
-                <p>네트워크 로그로 ① 입장·빙의·3D 위젯 생성 시점 차이로 인한 <code>OnRep</code> 누락, ② <code>Yaw=-90°</code> 메시 공간에 월드 Pitch를 그대로 대입한 축 오차, ③ 제출 구조체의 동명 변수(<code>PlayerIndex</code>)에 클라이언트 카드 인덱스가 잘못 매핑된 원인을 규명했습니다.</p>
+                <span class="step-num">STEP 2 · 원인 확인</span>
+                <p>네트워크 로그로 ① 입장·빙의·3D 위젯 생성 시점 차이로 인한 <code>OnRep</code> 누락, ② <code>Yaw=-90°</code> 메시 공간에 월드 Pitch를 그대로 넣은 축 오차, ③ 제출 구조체의 동명 변수(<code>PlayerIndex</code>)에 클라이언트 카드 인덱스가 잘못 들어간 원인을 찾았습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
-                <p>지속 상태(외형·닉네임)는 <code>GameInstance → PlayerState OnRep</code> + 위젯 미생성 시 재시도 타이머로, 일회성 이모트는 <code>Multicast RPC</code>로 분리했습니다. 시선은 메시 공간 기준 Roll/Yaw로 재매핑·정규화(<code>Normalize</code>)하고, 서버 정답 검증 시 공개 카드 제외 및 실제 요청자 인덱스 서버 재확정을 적용했습니다.</p>
+                <span class="step-num">STEP 3 · 해결 과정</span>
+                <p>지속 상태(외형·닉네임)는 <code>GameInstance → PlayerState OnRep</code> + 위젯 미생성 시 재시도 타이머로, 일회성 이모트는 <code>Multicast RPC</code>로 나눴습니다. 시선은 메시 공간 기준 Roll/Yaw로 재매핑·정규화(<code>Normalize</code>)하고, 서버 정답 검증 시 공개 카드 제외와 실제 요청자 인덱스 서버 재확정을 적용했습니다.</p>
               </li>
               <li class="step-card step-result">
-                <span class="step-num">STEP 4 · 전후 정량 검증</span>
-                <p>원격 클라이언트 미동기화 항목 <strong>4종 → 0종</strong>으로 전 항목 동기화를 달성하고, 목 꺾임과 클라이언트 입력 위변조·오매핑 버그를 근본 제거했습니다.</p>
+                <span class="step-num">STEP 4 · 전후 검증 결과</span>
+                <p>원격 클라이언트 미동기화 항목 <strong>4종 → 0종</strong>으로 모든 항목을 정상 동기화했고, 목 꺾임과 클라이언트 입력 오매핑 버그를 해결했습니다.</p>
               </li>
             </ol>
 
@@ -922,7 +913,7 @@
                 <text x="853" y="122" text-anchor="middle" fill="#334155" font-size="12">Controller 기준 PlayerIndex 덮어쓰기</text>
                 <text x="853" y="139" text-anchor="middle" fill="#334155" font-size="12">+ 공개 카드 슬롯 비교 제외</text>
               </svg>
-              <figcaption>지속 상태/일회성 연출 채널 분리 및 서버 권한 기반 제출자 식별 무결성 확보 구조</figcaption>
+              <figcaption>지속 상태/일회성 연출 채널 분리 및 서버 권한 기반 제출자 식별 구조</figcaption>
             </figure>
           </article>
         </div>
@@ -933,8 +924,8 @@
             <h3>프로젝트 회고 (The Operate)</h3>
           </div>
           <ul class="clean-list">
-            <li><strong>비동기 순서 보장:</strong> 네트워크 환경에서 비동기 세션 작업은 임의의 지연 시간이 아니라 완료 콜백과 상태 머신으로 실행 순서를 강제하는 구조로 정립했습니다.</li>
-            <li><strong>서버 권한 원칙 체화:</strong> 클라이언트가 보낸 식별자를 신뢰하지 않고 서버가 보유한 컨트롤러 정보로 재확정함으로써 판정 무결성과 네트워크 보안 기준을 확립했습니다.</li>
+            <li><strong>비동기 호출은 타이머가 아니라 콜백으로:</strong> 네트워크 지연은 환경마다 달라지므로, 비동기 세션 처리는 임의의 대기 시간이 아니라 완료 콜백과 상태 머신으로 순서를 묶어야 안전하다는 점을 실전으로 배웠습니다.</li>
+            <li><strong>서버 권한 기준 확인:</strong> 클라이언트가 보내는 식별자 값을 그대로 믿지 않고 서버의 컨트롤러 정보로 다시 확정하는 습관이 멀티플레이 판정 버그와 오매핑을 막는 가장 확실한 방법임을 확인했습니다.</li>
           </ul>
         </aside>
       </div>
@@ -948,7 +939,7 @@
         <div class="project-hero-grid">
           <div>
             <p class="eyebrow">Project 03</p>
-            <h2>Parcel Knight — 멀티플레이어 협동 물리 배송 액션 게임</h2>
+            <h2>Parcel Knight : 멀티플레이어 협동 물리 배송 액션 게임</h2>
             <p class="lead">
               Steam 리슨 서버에서 플레이어가 택배 상자를 운반·투척해 목표 구역에 배송하는 협동 물리 액션 게임입니다.
               Lyra 스타일 컴포넌트 책임 분리(SRP), 서버 권한 단일화, 클라이언트 물리 리플리케이션, 3D 체력 UI 벽 가림 오클루전을 구현했습니다.
@@ -1091,16 +1082,16 @@
                 <p>멀티플레이 시작 시 상자가 중복 생성되고 점수가 중복 가산되며, 투척 직후 발밑 걸림·단일 투척당 프레임당 3~4회 다중 피격·클라이언트 손 부착 물리 떨림이 발생했습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 2 · 원인 검증</span>
-                <p>블루프린트와 액터별 분산 타이머, 비권한 점수 처리, 투척 직후 콜리전 즉시 활성화, 그리고 클라이언트 <code>OnRep</code> 시점의 루트 물리 미비활성화가 각각 원인임을 재현 테스트로 규명했습니다.</p>
+                <span class="step-num">STEP 2 · 원인 확인</span>
+                <p>블루프린트와 액터마다 흩어진 타이머, 권한 없는 점수 처리, 투척 직후 콜리전 즉시 활성화, 그리고 클라이언트 <code>OnRep</code> 시점에 루트 물리가 꺼지지 않는 문제를 재현 테스트로 하나씩 확인했습니다.</p>
               </li>
               <li class="step-card">
-                <span class="step-num">STEP 3 · 테스트 케이스 및 대안 검증</span>
-                <p>운반 행동(<code>UCharacterCarryComponent</code>)과 들림 상태(<code>UCarryComponent</code>)를 분리하고 스폰·점수를 서버 <code>GameMode</code>로 단일화했습니다. 투척 직후 <code>0.5s</code> 캐릭터-상자 충돌 무시·<code>0.3s</code> 피격 쿨타임·<code>OnRep_CarriedBox</code> 물리/콜리전 해제를 적용하고, 운반 중 배송 구역 진입 시 <code>Drop → ProcessDelivery</code> 경로를 연결했습니다.</p>
+                <span class="step-num">STEP 3 · 해결 과정</span>
+                <p>운반 행동(<code>UCharacterCarryComponent</code>)과 들림 상태(<code>UCarryComponent</code>)를 분리하고 스폰·점수를 서버 <code>GameMode</code> 한 곳으로 모았습니다. 투척 직후 <code>0.5s</code> 캐릭터-상자 충돌 무시·<code>0.3s</code> 피격 쿨타임·<code>OnRep_CarriedBox</code> 물리/콜리전 해제를 적용하고, 운반 중 배송 구역 진입 시 <code>Drop → ProcessDelivery</code> 경로를 연결했습니다.</p>
               </li>
               <li class="step-card step-result">
-                <span class="step-num">STEP 4 · 전후 정량 검증</span>
-                <p>중복 스폰·중복 점수 가산 <strong>0건</strong>, 발밑 걸림 및 물리 떨림 제거, 단일 투척 다중 피격 오판정을 <strong>프레임당 3~4회 → 1회</strong>로 정상화했습니다. 또한 DataTable(<code>TSoftObjectPtr</code>) 스킨 8종 동기화와 20m <code>LineTrace</code> 벽 가림 3D UI 오클루전을 완료했습니다.</p>
+                <span class="step-num">STEP 4 · 전후 검증 결과</span>
+                <p>중복 스폰·중복 점수 가산 <strong>0건</strong>, 발밑 걸림과 물리 떨림 제거, 단일 투척 다중 피격 오판정을 <strong>프레임당 3~4회 → 1회</strong>로 정상화했습니다. DataTable(<code>TSoftObjectPtr</code>) 스킨 8종 동기화와 20m <code>LineTrace</code> 벽 가림 3D UI 오클루전도 함께 마무리했습니다.</p>
               </li>
             </ol>
           </article>
@@ -1112,8 +1103,8 @@
             <h3>프로젝트 회고 (Parcel Knight)</h3>
           </div>
           <ul class="clean-list">
-            <li><strong>상태 복제와 물리 일관성:</strong> 리플리케이션된 운반 상태는 변수 복제만으로 끝나지 않고 <code>OnRep</code>에서 모든 클라이언트의 물리·콜리전 상태까지 일관되게 전환하는 기준을 확립했습니다.</li>
-            <li><strong>확장성과 런타임 비용 균형:</strong> 반복 스폰 경로의 데이터 테이블 탐색을 초기 캐시(<code>CachedBoxData</code>)로 전환해 데이터 주도 확장성과 런타임 성능을 동시에 확보했습니다.</li>
+            <li><strong>상태 복제와 물리 상태 동기화:</strong> 멀티플레이에서 들기·놓기 상태는 변수만 복제하면 끝나는 것이 아니라, <code>OnRep</code>에서 모든 클라이언트의 물리·콜리전 상태까지 같이 맞춰 줘야 떨림이 사라진다는 걸 익혔습니다.</li>
+            <li><strong>데이터 확장성과 런타임 비용 균형:</strong> 스폰할 때마다 데이터 테이블을 반복 탐색하는 대신 초기 캐시(<code>CachedBoxData</code>)로 바꾸면서, 데이터 주도 확장성과 런타임 성능을 둘 다 챙길 수 있었습니다.</li>
           </ul>
         </aside>
       </div>
@@ -1127,16 +1118,17 @@
         <p class="eyebrow">Additional Engineering Experience</p>
         <h2>04. 추가 개발 경험 (C++ 객체지향 · 백엔드 API &amp; AI 연동)</h2>
         <p class="lead">
-          C++ 객체지향 설계 역량과 더불어, 학부 졸업작품에서 직접 구현한 Node.js 백엔드·REST API·TensorFlow AI 모델 연동 경험은 모바일·라이브 게임의 서버 통신 및 AI 기능 협업에 실질적인 기반이 되고 있습니다.
+          C++ 객체지향 설계 경험과 함께, 학부 졸업작품에서 혼자 끝까지 만든 Node.js 백엔드·REST API·TensorFlow 모델 연동 경험을 정리했습니다.
+          서버·AI 파트와 협업할 때 전체 데이터 흐름을 이해하고 소통하는 바탕이 되고 있습니다.
         </p>
 
         <div class="grid-2 sub-block">
           <article class="card">
             <p class="eyebrow">C++ Console RPG · 2026.05 (5인 팀)</p>
-            <h3>Calamity — 다형성·팩토리 패턴 기반 4슬롯 세이브/로드</h3>
+            <h3>Calamity : 다형성·팩토리 패턴 기반 4슬롯 세이브/로드</h3>
             <ul class="clean-list">
-              <li><strong>설계 개선:</strong> <code>Monster</code> 순수 가상 함수(다형성)로 몬스터 <strong>1종 → 4종</strong> 고유 패턴을 확장하고, 3개 모듈에 산재한 업적 판정을 <code>AchievementManager</code> 단일 진입점으로 캡슐화했습니다.</li>
-              <li><strong>직렬화 안정화:</strong> <code>ifstream &gt;&gt;</code> 공백 토큰 분리로 <code>'HP 포션'</code> 등 공백 포함 키가 깨지는 원인을 규명하고, 공백 치환 인코딩·<code>size prefix</code>·팩토리 패턴 복원 기반 4슬롯 세이브/로드를 구현해 <strong>역직렬화 파싱 실패 0건</strong>을 달성했습니다.</li>
+              <li><strong>설계 개선:</strong> <code>Monster</code> 순수 가상 함수(다형성)로 몬스터 <strong>1종 → 4종</strong> 고유 패턴을 확장하고, 3개 모듈에 흩어져 있던 업적 판정을 <code>AchievementManager</code> 단일 진입점으로 모았습니다.</li>
+              <li><strong>직렬화 안정화:</strong> <code>ifstream &gt;&gt;</code> 공백 토큰 분리 때문에 <code>'HP 포션'</code>처럼 공백이 들어간 키가 깨지는 원인을 찾고, 공백 치환 인코딩·<code>size prefix</code>·팩토리 패턴 복원 기반 4슬롯 세이브/로드를 구현해 <strong>역직렬화 파싱 실패 0건</strong>을 확인했습니다.</li>
             </ul>
             <div class="action-row">
               <a class="btn" href="https://github.com/jaegwanan/TeamProject-Text-Console-RPG" target="_blank" rel="noopener noreferrer" aria-label="Calamity GitHub 저장소">GitHub 저장소</a>
@@ -1145,10 +1137,10 @@
 
           <article class="card">
             <p class="eyebrow">대구한의대학교 스마트IT학과 졸업작품 · 단독 구현</p>
-            <h3>SkinGenius — Node.js REST API &amp; TensorFlow 이미지 분류</h3>
+            <h3>SkinGenius : Node.js REST API &amp; TensorFlow 이미지 분류</h3>
             <ul class="clean-list">
-              <li><strong>백엔드 API (게임 서버 연계):</strong> <strong>Node.js(Express)</strong> 기반 <strong>REST API</strong>(이메일 인증·bcrypt 암호화·설문 저장/조회·가중치 스코어링 Top-5 추천)를 직접 설계해 모바일·라이브 게임의 서버 API 통신 구조를 체득했습니다.</li>
-              <li><strong>AI 모델 연동:</strong> <strong>TensorFlow/Keras</strong> MobileNetV2 전이 학습으로 3종 이미지 분류 모델(<code>SavedModel</code>)을 추출하고 서비스 파이프라인에 end-to-end로 연동했습니다.</li>
+              <li><strong>백엔드 API (서버 통신 경험):</strong> <strong>Node.js(Express)</strong> 기반 <strong>REST API</strong>(이메일 인증·bcrypt 암호화·설문 저장/조회·가중치 스코어링 Top-5 추천)를 직접 만들어 보며 클라이언트-서버 통신 흐름을 익혔습니다.</li>
+              <li><strong>AI 모델 연동:</strong> <strong>TensorFlow/Keras</strong> MobileNetV2 전이 학습으로 3종 이미지 분류 모델(<code>SavedModel</code>)을 추출해 웹 서비스에 직접 연동했습니다.</li>
             </ul>
             <div class="action-row">
               <a class="btn" href="https://github.com/gyeongsookim/ai-cosmetic-recommender" target="_blank" rel="noopener noreferrer" aria-label="SkinGenius GitHub 저장소">GitHub 저장소</a>
@@ -1167,10 +1159,10 @@
       <p class="eyebrow eyebrow-light">Summary</p>
       <h2>감사합니다</h2>
       <p>
-        Project Knight의 실측 기반 컷신 최적화(36.7 → 59.5 FPS) 및 3단계 보스 락온·처형 카메라 설계,
-        The Operate의 Steam 비동기 세션 상태 머신 및 서버 권한 판정,
-        Parcel Knight의 SRP 컴포넌트 분리와 물리 리플리케이션까지 —
-        문제를 수치로 검증하고 구조적으로 해결하는 게임 클라이언트 개발자 김경수입니다.
+        Project Knight의 컷신 프레임 최적화(36.7 → 59.5 FPS)와 보스 락온·처형 카메라,
+        The Operate의 Steam 비동기 세션 상태 머신과 서버 권한 판정,
+        Parcel Knight의 SRP 컴포넌트 분리와 물리 리플리케이션까지 끝까지 파고들어 해결했습니다.
+        원인을 수치로 확인하고 구조로 고치는 게임 클라이언트 개발자 김경수입니다.
       </p>
       <ul class="footer-links" role="list">
         <li><a href="tel:010-4930-7726">010-4930-7726</a></li>
